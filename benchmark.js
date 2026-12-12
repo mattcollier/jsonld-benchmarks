@@ -13,7 +13,14 @@ const {measure, rdf, print} = require('./measure');
 const {scoped} = require('./scoped-contexts');
 const docs = require('./fixtures/credentials.json');
 
-const processors = [require('jsonld-candidate'), require('jsonld-reference')];
+const {expand} = require('./expansion');
+const path = require('node:path');
+const checkout = process.argv[3];
+const packages = [
+  checkout ? path.resolve(checkout) + path.sep : 'jsonld-candidate',
+  'jsonld-reference'
+];
+const processors = packages.map(pkg => require(pkg));
 assert.notEqual(...processors);
 const credentials = {
   degree: 'University degree', vc2: 'Alumni (VC 2.0)', status: 'Status list',
@@ -101,7 +108,10 @@ async function verify() {
 }
 
 async function main(mode = 'all') {
-  const tasks = {scoped: () => scoped(processors), rdf: convert, verify};
+  const tasks = {
+    scoped: () => scoped(processors), rdf: convert, verify,
+    expand: () => expand(packages)
+  };
   assert.ok(['all', 'report', ...Object.keys(tasks)].includes(mode));
   const results = {};
   for(const [name, task] of Object.entries(tasks)) {
@@ -112,7 +122,7 @@ async function main(mode = 'all') {
     }
   }
   if(mode === 'report') {
-    require('./report')(results);
+    require('./report')(results, checkout);
   }
 }
 

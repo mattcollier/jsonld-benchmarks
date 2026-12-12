@@ -4,17 +4,6 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {measure, print} = require('./measure');
 
-const args = process.argv.slice(2);
-if(args.length > 2) {
-  throw new Error('Usage: node expansion.js [candidate [reference]]');
-}
-const packages = args.length ? args.map(dir => path.resolve(dir) + path.sep) :
-  ['jsonld-candidate', 'jsonld-reference'];
-const builds = packages.map(pkg => ({
-  jsonld: require(pkg),
-  ContextResolver: require(pkg + '/lib/ContextResolver')
-}));
-
 function graph(kind, width, count) {
   const context = {ex: 'https://example.org/', child: 'ex:child'};
   const row = {};
@@ -48,7 +37,7 @@ function definitions(kind) {
   return {'@context': context, p1: 'urn:test'};
 }
 
-async function run(name, doc, cold) {
+async function run(builds, name, doc, cold) {
   const jobs = builds.map(({jsonld, ContextResolver}) => () => {
     const options = {safe: true};
     if(cold) {
@@ -64,21 +53,33 @@ async function run(name, doc, cold) {
   });
 }
 
-async function main() {
+exports.expand = async function(packages) {
+  const builds = packages.map(pkg => ({
+    jsonld: require(pkg),
+    ContextResolver: require(pkg + '/lib/ContextResolver')
+  }));
   const rows = [];
   for(const [kind, width, count] of [
     ['Flat', 10, 100], ['Wide', 100, 10], ['Full IRIs', 10, 100],
     ['Single node', 200, 1], ['Compact IRIs', 10, 100], ['Nested', 10, 100]
   ]) {
-    rows.push(await run(kind, graph(kind, width, count), false));
+    rows.push(await run(builds, kind, graph(kind, width, count), false));
   }
   for(const kind of ['Simple', 'Typed', 'Prefix', 'Protected']) {
-    rows.push(await run('Cold / ' + kind, definitions(kind), true));
+    rows.push(await run(builds, 'Cold / ' + kind, definitions(kind), true));
   }
-  print(rows);
-}
+  return rows;
+};
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if(require.main === module) {
+  const args = process.argv.slice(2);
+  if(args.length > 2) {
+    throw new Error('Usage: node expansion.js [candidate [reference]]');
+  }
+  const packages = args.length ? args.map(dir => path.resolve(dir) + path.sep) :
+    ['jsonld-candidate', 'jsonld-reference'];
+  exports.expand(packages).then(print).catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
