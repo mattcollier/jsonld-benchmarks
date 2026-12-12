@@ -1,0 +1,11 @@
+{
+  "name": "jsonld-benchmarks",
+  "private": true,
+  "scripts": {
+    "benchmark": "node scoped-contexts.js"
+  },
+  "dependencies": {
+    "jsonld-candidate": "https://codeload.github.com/mattcollier/jsonld.js/tar.gz/51423c4f0f0ba74440f9ca33875b14f94fb97776",
+    "jsonld-reference": "https://codeload.github.com/digitalbazaar/jsonld.js/tar.gz/7a93609e475edeebef372ba17ae8e3508b4a324f"
+  }
+}

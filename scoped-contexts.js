@@ -1,7 +1,3 @@
-/*!
- * Run with node scoped-contexts.js <candidate> [reference].
- * Both checkouts use their own installed dependencies. No network is needed.
- */
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -9,11 +5,13 @@ const {performance} = require('node:perf_hooks');
 const path = require('node:path');
 
 const paths = process.argv.slice(2);
-if(paths.length < 1 || paths.length > 2) {
-  console.error('Usage: node scoped-contexts.js <candidate> [reference]');
+if(paths.length > 2) {
+  console.error('Usage: node scoped-contexts.js [candidate [reference]]');
   process.exit(1);
 }
-const processors = paths.map(dir => require(path.resolve(dir)));
+const processors = paths.length ?
+  paths.map(dir => require(path.resolve(dir))) :
+  [require('jsonld-candidate'), require('jsonld-reference')];
 
 function makeDocument(terms, scopedNodes) {
   const context = {

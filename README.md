@@ -1,22 +1,35 @@
 # JSON-LD scoped context benchmarks
 
-Run with Node.js from this directory. Each argument points to a local
-jsonld.js checkout with its dependencies installed. The runner has no
-additional dependencies.
+Run from this directory with Node.js and npm. No jsonld.js checkout is required.
+
+```sh
+npm install
+npm run benchmark
+```
+
+npm installs two GitHub snapshots side by side in `node_modules`.
+Both report version `9.0.1-0`, so the URLs in `package.json` pin the commits.
+
+| Package | Revision | Result |
+| --- | --- | --- |
+| jsonld-candidate | mattcollier/jsonld.js performance branch at 51423c4 | currentUs |
+| jsonld-reference | digitalbazaar/jsonld.js main at 7a93609 | referenceUs |
+
+To benchmark a newer commit, replace the corresponding SHA in
+`package.json` and rerun `npm install`. Branch updates do not change the pins.
+
+## Local development
+
+Passing paths overrides the installed packages. Use one path to time a
+single checkout or two to compare candidate and reference, in that order.
+Each checkout needs its own dependencies installed.
 
 ```sh
 node scoped-contexts.js ../jsonld.js
 node scoped-contexts.js ../jsonld.js ../jsonld-main
 ```
 
-The first checkout is the candidate. The optional second checkout is the
-reference. For a comparison against main, create a separate worktree once
-and install its dependencies using the project's normal setup.
-
-```sh
-git -C ../jsonld.js worktree add --detach ../jsonld-main main
-(cd ../jsonld-main && npm install)
-```
+## Results
 
 Each document has ten nodes. The table varies the number of filler terms
 and the number of nodes using a type-scoped context. The runner checks
