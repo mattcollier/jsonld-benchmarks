@@ -86,6 +86,19 @@ Both report version `9.0.1-0`, so the URLs in `package.json` pin the commits.
 To benchmark a newer commit, replace the corresponding SHA in
 `package.json` and rerun `npm install`. Branch updates do not change the pins.
 
+## Expansion microbenchmarks
+
+Run `npm run benchmark:expand` separately from the report. With no arguments
+it compares the installed snapshots. To compare two local checkouts, run
+`npm run benchmark:expand -- ../jsonld.js ../jsonld-main` (candidate first).
+
+The first six cases measure `expand()` with warm contexts and 10 calls per
+batch. Flat, full IRI, compact IRI and nested inputs have 100 nodes with
+10 properties each. Wide uses 10 nodes with 100 properties each. Single
+node uses 200 properties. The four cold cases define 250 terms and use
+one of them, creating a fresh context resolver and cache for each of 40
+calls per batch. All cases compare expanded output after each batch.
+
 ## Local development
 
 Passing paths overrides the installed packages. Use one path to time a

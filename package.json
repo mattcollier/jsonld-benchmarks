@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "benchmark": "node benchmark.js",
+    "benchmark:expand": "node expansion.js",
     "benchmark:scoped": "node scoped-contexts.js",
     "benchmark:rdf": "node benchmark.js rdf",
     "benchmark:verify": "node benchmark.js verify",
