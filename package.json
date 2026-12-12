@@ -2,10 +2,20 @@
   "name": "jsonld-benchmarks",
   "private": true,
   "scripts": {
-    "benchmark": "node scoped-contexts.js"
+    "benchmark": "node benchmark.js",
+    "benchmark:scoped": "node scoped-contexts.js",
+    "benchmark:rdf": "node benchmark.js rdf",
+    "benchmark:verify": "node benchmark.js verify",
+    "report": "node benchmark.js report"
   },
   "dependencies": {
     "jsonld-candidate": "https://codeload.github.com/mattcollier/jsonld.js/tar.gz/51423c4f0f0ba74440f9ca33875b14f94fb97776",
-    "jsonld-reference": "https://codeload.github.com/digitalbazaar/jsonld.js/tar.gz/7a93609e475edeebef372ba17ae8e3508b4a324f"
+    "jsonld-reference": "https://codeload.github.com/digitalbazaar/jsonld.js/tar.gz/7a93609e475edeebef372ba17ae8e3508b4a324f",
+    "@digitalbazaar/ed25519-signature-2020": "5.4.0",
+    "@digitalbazaar/ed25519-multikey": "1.3.1",
+    "@digitalbazaar/security-document-loader": "3.2.0",
+    "@digitalbazaar/credentials-context": "3.2.0",
+    "did-context": "3.1.1",
+    "jsonld-signatures": "11.6.0"
   }
 }
