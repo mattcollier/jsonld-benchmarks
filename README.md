@@ -23,14 +23,14 @@ distinct values. Short properties keep the original scan.
 
 2026-12-13 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
 
-Reference `7a93609` → candidate `0e397ca` (local checkout).
+Reference `7a93609` → candidate `89912ab` (local checkout).
 
-Across seven credentials, conversion took **76.6% less time** and verification took **59.5% less time**.
+Across seven credentials, conversion took **83.7% less time** and verification took **66.5% less time**.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| JSON-LD to RDF | 1068.56 | 249.96 | 76.6% | 4.27× |
-| Signature verification | 3209.25 | 1298.51 | 59.5% | 2.47× |
+| JSON-LD to RDF | 1060.04 | 172.74 | 83.7% | 6.14× |
+| Signature verification | 3258.90 | 1091.87 | 66.5% | 2.98× |
 
 Each total sums the seven per-credential medians, counting each credential once. Verification includes RDF conversion. The two totals overlap and should not be added.
 
@@ -40,15 +40,15 @@ Each total sums the seven per-credential medians, counting each credential once.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 138.84 | 39.32 | 71.7% | 3.53× |
-| Alumni (VC 2.0) | 66.86 | 22.45 | 66.4% | 2.98× |
-| Status list | 100.16 | 28.33 | 71.7% | 3.54× |
-| Open Badge | 446.62 | 71.06 | 84.1% | 6.29× |
-| Citizenship | 102.56 | 26.45 | 74.2% | 3.88× |
-| Permanent resident | 107.27 | 31.79 | 70.4% | 3.37× |
-| European learning | 106.25 | 30.56 | 71.2% | 3.48× |
-| Data integrity proof | 140.45 | 31.30 | 77.7% | 4.49× |
-| DID | 9.69 | 7.88 | 18.7% | 1.23× |
+| University degree | 135.94 | 17.75 | 86.9% | 7.66× |
+| Alumni (VC 2.0) | 65.99 | 14.51 | 78.0% | 4.55× |
+| Status list | 98.70 | 20.38 | 79.4% | 4.84× |
+| Open Badge | 447.07 | 59.27 | 86.7% | 7.54× |
+| Citizenship | 102.17 | 15.55 | 84.8% | 6.57× |
+| Permanent resident | 105.89 | 23.32 | 78.0% | 4.54× |
+| European learning | 104.28 | 21.96 | 78.9% | 4.75× |
+| Data integrity proof | 141.98 | 16.67 | 88.3% | 8.52× |
+| DID | 7.00 | 5.74 | 18.0% | 1.22× |
 
 The standalone proof and DID document are controls excluded from both totals.
 
@@ -60,15 +60,15 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Unique strings | 3105.26 | 89.97 | 97.1% | 34.51× |
-| Unique numbers | 3136.64 | 107.61 | 96.6% | 29.15× |
-| Language tags | 1210.42 | 51.13 | 95.8% | 23.67× |
-| Repeated numbers | 108.01 | 29.54 | 72.6% | 3.66× |
-| Node references | 3315.46 | 191.36 | 94.2% | 17.33× |
-| Ten values | 3.64 | 3.19 | 12.2% | 1.14× |
-| One value | 0.74 | 0.67 | 9.8% | 1.11× |
-| Many subjects | 109.36 | 89.01 | 18.6% | 1.23× |
-| With expansion | 3463.37 | 122.31 | 96.5% | 28.32× |
+| Unique strings | 3114.42 | 74.32 | 97.6% | 41.91× |
+| Unique numbers | 3107.93 | 92.24 | 97.0% | 33.70× |
+| Language tags | 1235.52 | 52.46 | 95.8% | 23.55× |
+| Repeated numbers | 103.82 | 30.28 | 70.8% | 3.43× |
+| Node references | 3273.90 | 191.96 | 94.1% | 17.06× |
+| Ten values | 3.58 | 3.15 | 12.0% | 1.14× |
+| One value | 0.78 | 0.70 | 9.9% | 1.11× |
+| Many subjects | 111.95 | 87.22 | 22.1% | 1.28× |
+| With expansion | 3447.90 | 116.85 | 96.6% | 29.51× |
 
 ### Ed25519Signature2020 verification
 
@@ -76,13 +76,13 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 407.91 | 189.82 | 53.5% | 2.15× |
-| Alumni (VC 2.0) | 326.41 | 165.93 | 49.2% | 1.97× |
-| Status list | 388.89 | 171.41 | 55.9% | 2.27× |
-| Open Badge | 854.07 | 238.03 | 72.1% | 3.59× |
-| Citizenship | 398.72 | 182.40 | 54.3% | 2.19× |
-| Permanent resident | 410.32 | 172.80 | 57.9% | 2.37× |
-| European learning | 422.93 | 178.11 | 57.9% | 2.37× |
+| University degree | 399.44 | 150.12 | 62.4% | 2.66× |
+| Alumni (VC 2.0) | 329.41 | 137.01 | 58.4% | 2.40× |
+| Status list | 387.80 | 140.07 | 63.9% | 2.77× |
+| Open Badge | 923.73 | 217.09 | 76.5% | 4.25× |
+| Citizenship | 403.20 | 143.82 | 64.3% | 2.80× |
+| Permanent resident | 403.36 | 147.64 | 63.4% | 2.73× |
+| European learning | 411.97 | 156.13 | 62.1% | 2.64× |
 
 ### Scoped contexts
 
@@ -90,11 +90,11 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| 5 terms / 0 scoped | 17.13 | 15.11 | 11.8% | 1.13× |
-| 100 terms / 0 scoped | 24.45 | 21.50 | 12.1% | 1.14× |
-| 100 terms / 1 scoped | 69.81 | 33.71 | 51.7% | 2.07× |
-| 100 terms / 10 scoped | 394.76 | 33.12 | 91.6% | 11.92× |
-| 500 terms / 10 scoped | 1744.51 | 94.97 | 94.6% | 18.37× |
+| 5 terms / 0 scoped | 17.39 | 14.45 | 16.9% | 1.20× |
+| 100 terms / 0 scoped | 23.28 | 20.38 | 12.4% | 1.14× |
+| 100 terms / 1 scoped | 65.54 | 27.66 | 57.8% | 2.37× |
+| 100 terms / 10 scoped | 376.66 | 31.45 | 91.7% | 11.98× |
+| 500 terms / 10 scoped | 1699.82 | 88.88 | 94.8% | 19.13× |
 
 ### Cold context processing
 
@@ -104,18 +104,18 @@ These cases vary the number and form of term definitions while expanding one pro
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Compact IRI / 50 | 85.17 | 46.30 | 45.6% | 1.84× |
-| Compact IRI / 250 | 1083.65 | 203.60 | 81.2% | 5.32× |
-| Compact IRI / 500 | 4062.96 | 394.46 | 90.3% | 10.30× |
-| Full IRI / 50 | 81.19 | 41.49 | 48.9% | 1.96× |
-| Full IRI / 250 | 1053.21 | 192.83 | 81.7% | 5.46× |
-| Full IRI / 500 | 4013.25 | 378.50 | 90.6% | 10.60× |
-| Scoped / 50 | 545.01 | 125.14 | 77.0% | 4.36× |
-| Scoped / 250 | 10797.98 | 1025.42 | 90.5% | 10.53× |
-| Scoped / 500 | 41748.17 | 3116.71 | 92.5% | 13.39× |
-| Protected / 50 | 38.59 | 35.44 | 8.2% | 1.09× |
-| Protected / 250 | 174.27 | 161.29 | 7.4% | 1.08× |
-| Protected / 500 | 324.42 | 313.87 | 3.2% | 1.03× |
+| Compact IRI / 50 | 84.79 | 46.10 | 45.6% | 1.84× |
+| Compact IRI / 250 | 1038.17 | 200.50 | 80.7% | 5.18× |
+| Compact IRI / 500 | 3970.08 | 385.92 | 90.3% | 10.29× |
+| Full IRI / 50 | 79.67 | 41.57 | 47.8% | 1.92× |
+| Full IRI / 250 | 1061.13 | 191.94 | 81.9% | 5.53× |
+| Full IRI / 500 | 3960.83 | 393.12 | 90.1% | 10.08× |
+| Scoped / 50 | 536.75 | 119.19 | 77.8% | 4.50× |
+| Scoped / 250 | 10591.67 | 979.00 | 90.8% | 10.82× |
+| Scoped / 500 | 40726.42 | 3066.67 | 92.5% | 13.28× |
+| Protected / 50 | 38.22 | 35.09 | 8.2% | 1.09× |
+| Protected / 250 | 173.23 | 159.62 | 7.9% | 1.09× |
+| Protected / 500 | 323.25 | 297.08 | 8.1% | 1.09× |
 
 ### JSON-LD expansion
 
@@ -125,16 +125,16 @@ The first six cases use warm contexts. Each cold case creates a new resolver and
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Flat | 634.41 | 382.53 | 39.7% | 1.66× |
-| Wide | 703.25 | 439.03 | 37.6% | 1.60× |
-| Full IRIs | 562.48 | 292.68 | 48.0% | 1.92× |
-| Single node | 166.99 | 110.39 | 33.9% | 1.51× |
-| Compact IRIs | 789.90 | 397.61 | 49.7% | 1.99× |
-| Nested | 686.75 | 442.48 | 35.6% | 1.55× |
-| Cold / Simple | 135.23 | 117.48 | 13.1% | 1.15× |
-| Cold / Typed | 158.60 | 146.96 | 7.3% | 1.08× |
-| Cold / Prefix | 153.72 | 137.69 | 10.4% | 1.12× |
-| Cold / Protected | 176.53 | 163.14 | 7.6% | 1.08× |
+| Flat | 616.22 | 366.87 | 40.5% | 1.68× |
+| Wide | 707.10 | 442.21 | 37.5% | 1.60× |
+| Full IRIs | 570.42 | 289.69 | 49.2% | 1.97× |
+| Single node | 167.60 | 112.91 | 32.6% | 1.48× |
+| Compact IRIs | 766.01 | 384.13 | 49.9% | 1.99× |
+| Nested | 682.02 | 429.89 | 37.0% | 1.59× |
+| Cold / Simple | 136.99 | 117.35 | 14.3% | 1.17× |
+| Cold / Typed | 161.79 | 147.45 | 8.9% | 1.10× |
+| Cold / Prefix | 153.67 | 136.94 | 10.9% | 1.12× |
+| Cold / Protected | 179.31 | 166.41 | 7.2% | 1.08× |
 
 ### Array expansion
 
@@ -144,32 +144,59 @@ Each call expands one document. Nested pairs produce 2,000 values in order. The 
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Array / Strings | 285.20 | 119.15 | 58.2% | 2.39× |
-| Array / Mixed values | 279.70 | 210.89 | 24.6% | 1.33× |
-| Array / Nested pairs | 1023.56 | 290.75 | 71.6% | 3.52× |
-| Array / Objects | 247.95 | 187.45 | 24.4% | 1.32× |
-| Array / Numbers | 207.91 | 70.96 | 65.9% | 2.93× |
+| Array / Strings | 280.05 | 119.67 | 57.3% | 2.34× |
+| Array / Mixed values | 304.52 | 202.81 | 33.4% | 1.50× |
+| Array / Nested pairs | 1008.46 | 287.21 | 71.5% | 3.51× |
+| Array / Objects | 243.82 | 180.66 | 25.9% | 1.35× |
+| Array / Numbers | 205.14 | 71.44 | 65.2% | 2.87× |
 
 Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)
 <!-- end report -->
 
+## Type-scoped context reuse
+
+Build `89912ab` can reuse a processed inline type scope on later expansions
+under the same parent. Results share the existing bounded context cache.
+The processor skips reuse when processing emits events, the scope depends
+on a loader or base URL, or the parent has been exposed via
+`processContext()`. The credential measurements use warm caches. A first
+request still pays the cost of processing the scope.
+
+### Incremental timing
+
+Five local runs compared `89912ab` with its immediate parent `0e397ca`
+on Node.js 26.15.0 and Apple M3. Each credential total sums seven median
+times before calculating the reduction. The table shows the median and
+range of the five reductions, calculated from timings rounded to 0.01 µs.
+
+| Workload | Median reduction | Range |
+| --- | ---: | ---: |
+| Seven credentials to RDF | 30.8% | 27.0–32.3% |
+| Seven signature verifications | 13.7% | 12.9–14.8% |
+| University degree to RDF | 60.7% | 58.7–61.9% |
+| Alumni to RDF | 39.6% | 38.8–41.3% |
+| Open Badge to RDF | 12.4% | 0.9–17.5% |
+| Data integrity proof to RDF | 41.4% | 41.1–45.0% |
+
+Cold processing of 250 scoped terms took 4.1% longer in the initial
+comparison. In ten follow-up runs alternating build order with each
+checkout's own resolver, the median difference was 0.3% slower.
+
 ## Allocation comparison
 
-This separate experiment compares `0e397ca` with its two-commit baseline
-`ba8f4a3` on Node.js 26.15.0 and Apple M3. The new build tracks inherited
-protected names in sets until code reads the public flags. It also sorts
-up to eight object keys in place. The timing report above uses an earlier
-upstream reference.
+The same two builds were measured separately for allocation during RDF
+conversion. The reference here is `0e397ca`. The main run report above
+uses the earlier upstream reference.
 
 | Run | Reference bytes | Candidate bytes | Reduction |
 | ---: | ---: | ---: | ---: |
-| 1 | 632,405 | 535,519 | 15.3% |
-| 2 | 629,998 | 535,774 | 15.0% |
-| 3 | 637,450 | 534,029 | 16.2% |
-| 4 | 636,940 | 535,915 | 15.9% |
-| 5 | 632,141 | 536,425 | 15.1% |
+| 1 | 544,216 | 436,969 | 19.7% |
+| 2 | 537,321 | 425,390 | 20.8% |
+| 3 | 541,070 | 427,445 | 21.0% |
+| 4 | 542,358 | 432,104 | 20.3% |
+| 5 | 545,787 | 433,784 | 20.5% |
 
-The median reduction across runs was **15.3%**. Bytes measure cumulative
+The median reduction across runs was **20.5%**. Bytes measure cumulative
 V8 allocation while converting one of each of the seven credentials.
 They do not measure peak memory or retained heap size.
 
