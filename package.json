@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "benchmark": "node benchmark.js",
+    "benchmark:memory": "node --expose-gc benchmark.js memory",
     "benchmark:contexts": "node benchmark.js contexts",
     "benchmark:expand": "node expansion.js",
     "benchmark:scoped": "node scoped-contexts.js",

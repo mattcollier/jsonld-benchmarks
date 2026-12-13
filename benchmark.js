@@ -19,7 +19,8 @@ const path = require('node:path');
 const checkout = process.argv[3];
 const packages = [
   checkout ? path.resolve(checkout) + path.sep : 'jsonld-candidate',
-  'jsonld-reference'
+  process.argv[2] === 'memory' && process.argv[4] ?
+    path.resolve(process.argv[4]) + path.sep : 'jsonld-reference'
 ];
 const processors = packages.map(pkg => require(pkg));
 assert.notEqual(...processors);
@@ -108,7 +109,56 @@ async function verify() {
   }
 }
 
+// Run separately from timing tests. Forced collection affects elapsed time.
+async function allocations() {
+  const {getHeapStatistics} = require('node:v8');
+  const bytes = () => getHeapStatistics().total_allocated_bytes;
+  if(!global.gc || !Number.isFinite(bytes())) {
+    throw new Error('Run npm run benchmark:memory on Node.js 26.');
+  }
+  const rows = [];
+  for(const [id, name] of Object.entries(credentials)) {
+    const options = {base: null, safe: true, rdfDirection: 'i18n-datatype',
+      documentLoader};
+    const jobs = processors.map(p => () => p.toRDF(docs[id], options));
+    const expected = await jobs[1]();
+    const samples = [[], []];
+    for(const job of jobs) {
+      for(let i = 0; i < 100; ++i) {
+        await job();
+      }
+    }
+    for(let batch = 0; batch < 5; ++batch) {
+      for(const index of [batch % 2, 1 - batch % 2]) {
+        const run = jobs[index];
+        let result;
+        global.gc();
+        const start = bytes();
+        for(let i = 0; i < 250; ++i) {
+          result = await run();
+        }
+        samples[index].push((bytes() - start) / 250);
+        assert.deepEqual(result, expected);
+      }
+    }
+    const [candidate, reference] = samples.map(values =>
+      values.sort((a, b) => a - b)[2]);
+    rows.push({name, candidate, reference});
+  }
+  const sum = key => rows.reduce((total, row) => total + row[key], 0);
+  rows.push({name: 'Seven credentials', candidate: sum('candidate'),
+    reference: sum('reference')});
+  console.table(rows.map(({name, candidate, reference}) => ({
+    name, candidateBytes: Math.round(candidate),
+    referenceBytes: Math.round(reference),
+    reductionPct: (100 * (1 - candidate / reference)).toFixed(1)
+  })));
+}
+
 async function main(mode = 'all') {
+  if(mode === 'memory') {
+    return allocations();
+  }
   const tasks = {
     scoped: () => scoped(processors), rdf: convert, verify,
     expand: () => expand(packages),
