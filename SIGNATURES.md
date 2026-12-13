@@ -278,3 +278,46 @@ node --expose-gc signatures.js --trace ../jsonld.js_save ../jsonld-signatures > 
 node signature-summary.js
 node signatures.js --proof-set ../jsonld.js_save ../experiment ../jsonld-signatures
 ```
+
+## Data Integrity proof-data preparation
+
+On Node 26.15.0 and Apple M3, the default DataIntegrityProof.createVerifyData
+path ran **8.67× faster** with jsonld.js `7874dfe` than with `7a93609` in
+this isolated test. The Data Integrity code stayed fixed at `5449835`.
+Only the package version differs from release 2.5.0 at `0b468e7`.
+
+The test supplies its own canonicalization callback using toRDF and
+rdf-canonize 5.0.0 with RDFC-1.0. It uses the eddsa-rdfc-2022 proof
+fields from the fixture. It does not load a published RDFC cryptosuite,
+verify signatures or measure OpenCred request latency. Cryptosuites
+may override createVerifyData entirely.
+
+The six VC 2.0 credentials already have the required context. Each job
+reuses a suite and supplies a fresh shallow document copy so the
+identity-based document hash cache cannot skip document processing.
+An independent check builds the 64 expected bytes by concatenating
+SHA-256 digests of the canonical proof options and document using the
+reference processor. Both implementations must match them before
+timing and at the end of each batch.
+
+| Pair | Optimized first (µs) | Reference second (µs) | Reference first (µs) | Optimized second (µs) | Balanced speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 222.38 | 1945.33 | 1988.36 | 250.71 | 8.33× |
+| 2 | 231.64 | 2044.21 | 2034.97 | 225.83 | 8.92× |
+| 3 | 222.90 | 2020.83 | 1991.07 | 240.21 | 8.67× |
+
+Each column sums per-credential median times across six credentials.
+Each process alternates jobs across five warm-up and eleven measured
+batches of 60 calls per credential. Each pair uses the geometric mean
+of the two reference/optimized ratios. The headline is the median of
+three pairs. [Raw samples](results/data-integrity.json) always list
+optimized samples first regardless of load order.
+
+Run the following pair three times with clean checkouts at the above
+revisions. The harness resolves Data Integrity runtime dependencies
+from the benchmark installation.
+
+```sh
+node data-integrity.js ../jsonld.js_save ../data-integrity forward
+node data-integrity.js ../jsonld.js_save ../data-integrity reverse
+```
