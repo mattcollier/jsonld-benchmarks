@@ -105,6 +105,8 @@ exports.expand = async function(packages) {
     ['Mixed values', 1000, i => mixed[i % mixed.length]],
     ['Nested pairs', 1000, i => [i, i + 1]],
     ['Objects', 250, i => ({v: i})],
+    ['References', 250, i => ({'@id': 'urn:node:' + i})],
+    ['Value objects', 250, i => ({'@value': i})],
     ['Numbers', 1000, i => i]
   ]) {
     const v = Array.from({length: size}, (_, i) => makeItem(i));

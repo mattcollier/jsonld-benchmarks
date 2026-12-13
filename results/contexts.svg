@@ -11,33 +11,33 @@
 <path d="M205 93v232" stroke="#d4dce7"/>
 <text x="205" y="85" text-anchor="middle">0</text>
 <path d="M319 93v232" stroke="#d4dce7"/>
-<text x="319" y="85" text-anchor="middle">8380</text>
+<text x="319" y="85" text-anchor="middle">8340</text>
 <path d="M433 93v232" stroke="#d4dce7"/>
-<text x="433" y="85" text-anchor="middle">16760</text>
+<text x="433" y="85" text-anchor="middle">16680</text>
 <path d="M547 93v232" stroke="#d4dce7"/>
-<text x="547" y="85" text-anchor="middle">25140</text>
+<text x="547" y="85" text-anchor="middle">25020</text>
 <path d="M661 93v232" stroke="#d4dce7"/>
-<text x="661" y="85" text-anchor="middle">33520</text>
+<text x="661" y="85" text-anchor="middle">33360</text>
 <path d="M775 93v232" stroke="#d4dce7"/>
-<text x="775" y="85" text-anchor="middle">41900</text>
+<text x="775" y="85" text-anchor="middle">41700</text>
 <text x="22" y="126">Compact IRI / 500</text>
-<rect x="205" y="103" width="54.44984176611996" height="15" rx="3" fill="#526993"/>
-<text x="266.44984176611996" y="116">4002.5</text>
-<rect x="205" y="123" width="5.3446002386573355" height="15" rx="3" fill="#008373"/>
-<text x="217.34460023865734" y="136">392.9</text>
+<rect x="205" y="103" width="55.59834676259595" height="15" rx="3" fill="#526993"/>
+<text x="267.59834676259595" y="116">4067.5</text>
+<rect x="205" y="123" width="5.294493525180002" height="15" rx="3" fill="#008373"/>
+<text x="217.29449352518" y="136">387.3</text>
 <text x="22" y="184">Full IRI / 500</text>
-<rect x="205" y="161" width="54.73213460620332" height="15" rx="3" fill="#526993"/>
-<text x="266.7321346062033" y="174">4023.3</text>
-<rect x="205" y="181" width="5.5617035799501195" height="15" rx="3" fill="#008373"/>
-<text x="217.56170357995012" y="194">408.8</text>
+<rect x="205" y="161" width="54.48489208632924" height="15" rx="3" fill="#526993"/>
+<text x="266.48489208632924" y="174">3986.0</text>
+<rect x="205" y="181" width="5.390176978424449" height="15" rx="3" fill="#008373"/>
+<text x="217.39017697842445" y="194">394.3</text>
 <text x="22" y="242">Scoped / 500</text>
-<rect x="205" y="219" width="569.5012023866303" height="15" rx="3" fill="#526993"/>
-<text x="781.5012023866303" y="232">41863.3</text>
-<rect x="205" y="239" width="44.690244630076165" height="15" rx="3" fill="#008373"/>
-<text x="256.69024463007617" y="252">3285.1</text>
+<rect x="205" y="219" width="568.6820697841736" height="15" rx="3" fill="#526993"/>
+<text x="780.6820697841736" y="232">41603.6</text>
+<rect x="205" y="239" width="46.3688848920722" height="15" rx="3" fill="#008373"/>
+<text x="258.3688848920722" y="252">3392.2</text>
 <text x="22" y="300">Protected / 500</text>
-<rect x="205" y="277" width="4.6145377088519695" height="15" rx="3" fill="#526993"/>
-<text x="216.61453770885197" y="290">339.2</text>
-<rect x="205" y="297" width="4.323184725534645" height="15" rx="3" fill="#008373"/>
-<text x="216.32318472553465" y="310">317.8</text>
+<rect x="205" y="277" width="4.724944604310991" height="15" rx="3" fill="#526993"/>
+<text x="216.724944604311" y="290">345.7</text>
+<rect x="205" y="297" width="4.587679856135992" height="15" rx="3" fill="#008373"/>
+<text x="216.587679856136" y="310">335.6</text>
 </g></svg>

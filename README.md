@@ -1,6 +1,6 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
-This suite compares two jsonld.js builds across 57 workloads. It measures
+This suite compares two jsonld.js builds across 59 workloads. It measures
 property expansion, scoped contexts, credential conversion and
 Ed25519Signature2020 verification. Each workload checks correctness as it runs.
 
@@ -23,14 +23,14 @@ distinct values. Short properties keep the original scan.
 
 2026-12-13 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
 
-Reference `7a93609` → candidate `d06a1b5` (local checkout).
+Reference `7a93609` → candidate `09900cf` (local checkout).
 
-Across seven credentials, conversion took **89.9% less time** and verification took **67.3% less time**.
+Across seven credentials, conversion took **90.4% less time** and verification took **69.2% less time**.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| JSON-LD to RDF | 1068.87 | 107.47 | 89.9% | 9.95× |
-| Signature verification | 3317.22 | 1083.32 | 67.3% | 3.06× |
+| JSON-LD to RDF | 1065.27 | 102.48 | 90.4% | 10.39× |
+| Signature verification | 3258.84 | 1002.65 | 69.2% | 3.25× |
 
 Each total sums the seven per-credential medians, counting each credential once. Verification includes RDF conversion. The two totals overlap and should not be added.
 
@@ -40,15 +40,15 @@ Each total sums the seven per-credential medians, counting each credential once.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 138.18 | 16.72 | 87.9% | 8.27× |
-| Alumni (VC 2.0) | 68.04 | 14.77 | 78.3% | 4.61× |
-| Status list | 111.42 | 12.91 | 88.4% | 8.63× |
-| Open Badge | 438.96 | 22.99 | 94.8% | 19.09× |
-| Citizenship | 100.04 | 12.03 | 88.0% | 8.31× |
-| Permanent resident | 107.58 | 12.49 | 88.4% | 8.62× |
-| European learning | 104.64 | 15.56 | 85.1% | 6.73× |
-| Data integrity proof | 149.70 | 17.12 | 88.6% | 8.74× |
-| DID | 10.32 | 6.11 | 40.7% | 1.69× |
+| University degree | 141.74 | 16.36 | 88.5% | 8.66× |
+| Alumni (VC 2.0) | 69.17 | 13.99 | 79.8% | 4.95× |
+| Status list | 107.93 | 12.35 | 88.6% | 8.74× |
+| Open Badge | 435.87 | 21.25 | 95.1% | 20.51× |
+| Citizenship | 100.35 | 11.36 | 88.7% | 8.84× |
+| Permanent resident | 105.06 | 12.17 | 88.4% | 8.64× |
+| European learning | 105.15 | 15.02 | 85.7% | 7.00× |
+| Data integrity proof | 139.74 | 16.37 | 88.3% | 8.54× |
+| DID | 6.54 | 4.57 | 30.2% | 1.43× |
 
 The standalone proof and DID document are controls excluded from both totals.
 
@@ -60,15 +60,15 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Unique strings | 3154.54 | 73.81 | 97.7% | 42.74× |
-| Unique numbers | 3172.44 | 92.32 | 97.1% | 34.36× |
-| Language tags | 1218.30 | 53.83 | 95.6% | 22.63× |
-| Repeated numbers | 106.17 | 29.37 | 72.3% | 3.62× |
-| Node references | 3296.37 | 193.96 | 94.1% | 17.00× |
-| Ten values | 3.61 | 2.92 | 19.2% | 1.24× |
-| One value | 0.80 | 0.55 | 30.9% | 1.45× |
-| Many subjects | 110.40 | 89.23 | 19.2% | 1.24× |
-| With expansion | 3577.64 | 120.94 | 96.6% | 29.58× |
+| Unique strings | 3165.60 | 76.33 | 97.6% | 41.47× |
+| Unique numbers | 3144.78 | 88.78 | 97.2% | 35.42× |
+| Language tags | 1204.76 | 53.18 | 95.6% | 22.65× |
+| Repeated numbers | 107.81 | 29.81 | 72.4% | 3.62× |
+| Node references | 3333.71 | 192.39 | 94.2% | 17.33× |
+| Ten values | 3.79 | 3.03 | 20.1% | 1.25× |
+| One value | 0.83 | 0.54 | 34.4% | 1.53× |
+| Many subjects | 112.03 | 89.19 | 20.4% | 1.26× |
+| With expansion | 3508.85 | 99.68 | 97.2% | 35.20× |
 
 ### Ed25519Signature2020 verification
 
@@ -76,13 +76,13 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 424.82 | 182.00 | 57.2% | 2.33× |
-| Alumni (VC 2.0) | 352.59 | 149.56 | 57.6% | 2.36× |
-| Status list | 395.81 | 145.79 | 63.2% | 2.71× |
-| Open Badge | 891.82 | 170.98 | 80.8% | 5.22× |
-| Citizenship | 415.66 | 141.88 | 65.9% | 2.93× |
-| Permanent resident | 423.56 | 147.06 | 65.3% | 2.88× |
-| European learning | 412.96 | 146.07 | 64.6% | 2.83× |
+| University degree | 409.55 | 146.46 | 64.2% | 2.80× |
+| Alumni (VC 2.0) | 337.04 | 141.97 | 57.9% | 2.37× |
+| Status list | 378.63 | 135.98 | 64.1% | 2.78× |
+| Open Badge | 916.13 | 154.68 | 83.1% | 5.92× |
+| Citizenship | 413.55 | 139.14 | 66.4% | 2.97× |
+| Permanent resident | 387.82 | 140.42 | 63.8% | 2.76× |
+| European learning | 416.13 | 143.98 | 65.4% | 2.89× |
 
 ### Scoped contexts
 
@@ -90,11 +90,11 @@ The chart shows 500 inputs on one property. The first five cases start with expa
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| 5 terms / 0 scoped | 17.29 | 13.72 | 20.6% | 1.26× |
-| 100 terms / 0 scoped | 24.61 | 19.92 | 19.1% | 1.24× |
-| 100 terms / 1 scoped | 69.64 | 28.83 | 58.6% | 2.42× |
-| 100 terms / 10 scoped | 394.69 | 28.32 | 92.8% | 13.94× |
-| 500 terms / 10 scoped | 1749.35 | 95.33 | 94.6% | 18.35× |
+| 5 terms / 0 scoped | 17.84 | 14.71 | 17.6% | 1.21× |
+| 100 terms / 0 scoped | 24.21 | 19.32 | 20.2% | 1.25× |
+| 100 terms / 1 scoped | 68.85 | 26.36 | 61.7% | 2.61× |
+| 100 terms / 10 scoped | 398.84 | 30.01 | 92.5% | 13.29× |
+| 500 terms / 10 scoped | 1754.84 | 96.22 | 94.5% | 18.24× |
 
 ### Cold context processing
 
@@ -104,18 +104,18 @@ These cases vary the number and form of term definitions while expanding one pro
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Compact IRI / 50 | 84.80 | 45.33 | 46.5% | 1.87× |
-| Compact IRI / 250 | 1093.92 | 206.96 | 81.1% | 5.29× |
-| Compact IRI / 500 | 4002.54 | 392.87 | 90.2% | 10.19× |
-| Full IRI / 50 | 80.05 | 42.53 | 46.9% | 1.88× |
-| Full IRI / 250 | 1047.23 | 202.98 | 80.6% | 5.16× |
-| Full IRI / 500 | 4023.29 | 408.83 | 89.8% | 9.84× |
-| Scoped / 50 | 537.76 | 119.22 | 77.8% | 4.51× |
-| Scoped / 250 | 10824.71 | 1023.83 | 90.5% | 10.57× |
-| Scoped / 500 | 41863.33 | 3285.13 | 92.2% | 12.74× |
-| Protected / 50 | 38.82 | 35.10 | 9.6% | 1.11× |
-| Protected / 250 | 169.54 | 157.60 | 7.0% | 1.08× |
-| Protected / 500 | 339.21 | 317.79 | 6.3% | 1.07× |
+| Compact IRI / 50 | 87.20 | 46.20 | 47.0% | 1.89× |
+| Compact IRI / 250 | 1083.02 | 199.23 | 81.6% | 5.44× |
+| Compact IRI / 500 | 4067.46 | 387.33 | 90.5% | 10.50× |
+| Full IRI / 50 | 80.78 | 42.16 | 47.8% | 1.92× |
+| Full IRI / 250 | 1047.92 | 194.94 | 81.4% | 5.38× |
+| Full IRI / 500 | 3986.00 | 394.33 | 90.1% | 10.11× |
+| Scoped / 50 | 548.52 | 119.14 | 78.3% | 4.60× |
+| Scoped / 250 | 10873.25 | 998.58 | 90.8% | 10.89× |
+| Scoped / 500 | 41603.58 | 3392.25 | 91.8% | 12.26× |
+| Protected / 50 | 38.56 | 36.59 | 5.1% | 1.05× |
+| Protected / 250 | 174.79 | 170.35 | 2.5% | 1.03× |
+| Protected / 500 | 345.67 | 335.63 | 2.9% | 1.03× |
 
 ### JSON-LD expansion
 
@@ -125,16 +125,16 @@ The first six cases use warm contexts. Each cold case creates a new resolver and
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Flat | 622.03 | 347.23 | 44.2% | 1.79× |
-| Wide | 710.09 | 450.43 | 36.6% | 1.58× |
-| Full IRIs | 579.20 | 275.07 | 52.5% | 2.11× |
-| Single node | 164.62 | 112.60 | 31.6% | 1.46× |
-| Compact IRIs | 811.81 | 376.01 | 53.7% | 2.16× |
-| Nested | 687.46 | 407.58 | 40.7% | 1.69× |
-| Cold / Simple | 137.75 | 121.20 | 12.0% | 1.14× |
-| Cold / Typed | 162.72 | 150.72 | 7.4% | 1.08× |
-| Cold / Prefix | 155.43 | 141.59 | 8.9% | 1.10× |
-| Cold / Protected | 179.48 | 166.44 | 7.3% | 1.08× |
+| Flat | 638.43 | 305.85 | 52.1% | 2.09× |
+| Wide | 715.10 | 385.23 | 46.1% | 1.86× |
+| Full IRIs | 562.20 | 239.06 | 57.5% | 2.35× |
+| Single node | 166.46 | 100.47 | 39.6% | 1.66× |
+| Compact IRIs | 794.91 | 355.32 | 55.3% | 2.24× |
+| Nested | 710.70 | 352.43 | 50.4% | 2.02× |
+| Cold / Simple | 138.01 | 120.70 | 12.5% | 1.14× |
+| Cold / Typed | 162.00 | 148.39 | 8.4% | 1.09× |
+| Cold / Prefix | 156.06 | 142.36 | 8.8% | 1.10× |
+| Cold / Protected | 179.55 | 165.27 | 8.0% | 1.09× |
 
 ### Array expansion
 
@@ -144,14 +144,75 @@ Each call expands one document. Nested pairs produce 2,000 values in order. The 
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Array / Strings | 292.96 | 120.14 | 59.0% | 2.44× |
-| Array / Mixed values | 278.78 | 213.71 | 23.3% | 1.30× |
-| Array / Nested pairs | 1028.38 | 295.23 | 71.3% | 3.48× |
-| Array / Objects | 218.94 | 185.45 | 15.3% | 1.18× |
-| Array / Numbers | 205.99 | 72.45 | 64.8% | 2.84× |
+| Array / Strings | 291.94 | 85.41 | 70.7% | 3.42× |
+| Array / Mixed values | 300.51 | 117.24 | 61.0% | 2.56× |
+| Array / Nested pairs | 1029.94 | 231.85 | 77.5% | 4.44× |
+| Array / Objects | 244.28 | 171.54 | 29.8% | 1.42× |
+| Array / References | 169.42 | 112.47 | 33.6% | 1.51× |
+| Array / Value objects | 162.83 | 101.58 | 37.6% | 1.60× |
+| Array / Numbers | 210.37 | 43.64 | 79.3% | 4.82× |
 
 Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)
 <!-- end report -->
+
+## Property expansion and array handling
+
+Compared with `d06a1b5`, `09900cf` reuses term definitions when expanding
+properties and skips asynchronous property traversal for simple node
+references and scalar value objects. The first flat array for a property
+can go straight into the output. Further aliases still merge in order.
+
+Six standard RDF-only runs against upstream `7a93609` gave a median
+**11.66× speedup** (11.39× to 11.89×). Each run used a
+fresh process. The builds swapped positions between runs. The full report
+above includes scoped workloads before RDF, so warm-up differs.
+
+### Change from d06a1b5
+
+The table gives the median and range of six paired time reductions.
+A negative number means the new build took longer. Expansion and signature
+verification ran in the full suite with alternating build order. The two
+RDF comparisons used separate processes for each build to reduce order
+effects. Each credential total sums the seven per-credential medians.
+Verification varied with build order, so the small difference is inconclusive.
+
+| Workload | Median reduction | Range |
+| --- | ---: | ---: |
+| Flat | 15.1% | 11.4% to 19.0% |
+| Wide | 13.6% | 8.7% to 16.5% |
+| Full IRIs | 11.4% | 7.3% to 14.0% |
+| Single node | 11.4% | 7.8% to 12.3% |
+| Compact IRIs | 6.0% | 4.3% to 9.7% |
+| Nested | 13.5% | 9.1% to 16.6% |
+| Cold / Simple | 0.4% | -1.5% to 2.8% |
+| Cold / Typed | -0.6% | -1.9% to 0.8% |
+| Cold / Prefix | 0.5% | -2.4% to 1.2% |
+| Cold / Protected | 0.1% | -2.1% to 1.9% |
+| Array / Strings | 32.7% | 29.9% to 40.2% |
+| Array / Mixed values | 40.3% | 39.4% to 42.1% |
+| Array / Nested pairs | 18.7% | 11.8% to 19.8% |
+| Array / Objects | 4.6% | 3.5% to 6.4% |
+| Array / References | 25.3% | 22.9% to 26.4% |
+| Array / Value objects | 35.8% | 33.7% to 36.3% |
+| Array / Numbers | 38.5% | 37.6% to 40.9% |
+| Seven credentials to RDF | 4.9% | 2.2% to 6.2% |
+| Seven credentials to RDF, frozen loader | 4.5% | 3.1% to 5.8% |
+| Seven signature verifications | 0.5% | -2.0% to 3.0% |
+
+[Raw samples](results/property-expansion.json) are grouped by run, test
+and build. Each array contains batch means in microseconds per operation.
+To repeat the comparison, install dependencies at both revisions and run
+the commands below six times. Swap checkout positions on even runs. For
+the isolated RDF calls, reverse command order on even runs.
+
+```sh
+node benchmark.js all ../jsonld.js ../jsonld-baseline
+node benchmark.js rdf ../jsonld.js --single
+node benchmark.js rdf ../jsonld-baseline --single
+node benchmark.js frozen ../jsonld.js --single
+node benchmark.js frozen ../jsonld-baseline --single
+node benchmark.js rdf ../jsonld.js node_modules/jsonld-reference
+```
 
 ## Context serialization
 
@@ -330,7 +391,7 @@ timing suite and is not overwritten by `npm run report`.
 
 ## Run the benchmarks
 
-Use Node.js 22.12+ and npm. These commands run all 57 cases against the
+Use Node.js 22.12+ and npm. These commands run all 59 cases against the
 **installed snapshots**. They leave the recorded results unchanged.
 
 ```sh
@@ -408,9 +469,11 @@ node uses 200 properties. The four cold cases define 250 terms and use
 one of them, creating a fresh context resolver and cache for each of 40
 calls per batch.
 
-The five array cases use eight calls per batch with warm contexts. Mixed
+The seven array cases use eight calls per batch with warm contexts. Mixed
 arrays repeat null, false, a number, a string and an explicit value object.
-The nested case uses 1,000 two-number arrays. Each case compares the final
+The nested case uses 1,000 two-number arrays. References and value objects
+each use 250 single-key objects with either a string `@id` or a numeric
+`@value`. Each case compares the final
 expanded output of every batch with the reference.
 
 ## Scoped context microbenchmarks
