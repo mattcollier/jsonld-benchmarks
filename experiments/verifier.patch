@@ -1,0 +1,52 @@
+--- a/data-integrity/lib/DataIntegrityProof.js
++++ b/data-integrity/lib/DataIntegrityProof.js
+@@ -115,6 +115,6 @@
+    * @returns {Promise<boolean>} Resolves with the verification result.
+    */
+-  async verifySignature({verifyData, verificationMethod, proof}) {
+-    const verifier = await this.createVerifier({verificationMethod});
++  async verifySignature({verifyData, verificationMethod, proof, verifier}) {
++    verifier ??= await this.createVerifier({verificationMethod});
+     const isSupportedAlgorithm = Array.isArray(this.requiredAlgorithm) ?
+       this.requiredAlgorithm.includes(verifier.algorithm) :
+@@ -281,5 +281,5 @@
+
+       // create data to verify
+-      let verifyData;
++      let verifyData, verifier;
+       // use custom cryptosuite `createVerifyData` if available
+       if(this._cryptosuite.createVerifyData) {
+@@ -288,5 +288,9 @@
+           document, proof, proofSet, documentLoader,
+           dataIntegrityProof: this,
+-          verificationMethod
++          verificationMethod,
++          getVerifier: async () => {
++            verifier ??= await this.createVerifier({verificationMethod});
++            return verifier;
++          }
+         });
+       } else {
+@@ -298,5 +302,5 @@
+       // verify signature on data
+       const verified = await this.verifySignature({
+-        verifyData, verificationMethod, proof
++        verifyData, verificationMethod, proof, verifier
+       });
+       if(!verified) {
+--- a/ecdsa-rdfc-2019-cryptosuite/lib/index.js
++++ b/ecdsa-rdfc-2019-cryptosuite/lib/index.js
+@@ -19,9 +19,11 @@
+ async function _createVerifyData({
+   cryptosuite, document, proof, documentLoader, dataIntegrityProof,
+-  verificationMethod
++  verificationMethod, getVerifier
+ } = {}) {
+   // determine digest algorithm from key algorithm
+   let keyAlgorithm;
+-  if(verificationMethod) {
++  if(getVerifier) {
++    keyAlgorithm = (await getVerifier()).algorithm;
++  } else if(verificationMethod) {
+     const key = await EcdsaMultikey.from(verificationMethod);
+     const verifier = key.verifier();

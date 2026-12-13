@@ -1,5 +1,7 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
+See [RDFC signing, verification and key imports](RDFC.md) for the two Data Integrity suites used by OpenCred.
+
 See the [jsonld-signatures baseline](SIGNATURES.md) for signing, verification data and multi-proof measurements.
 
 This suite compares two jsonld.js builds across 59 workloads. It measures
