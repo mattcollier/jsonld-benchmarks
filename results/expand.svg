@@ -11,63 +11,63 @@
 <path d="M205 93v580" stroke="#d4dce7"/>
 <text x="205" y="85" text-anchor="middle">0</text>
 <path d="M319 93v580" stroke="#d4dce7"/>
-<text x="319" y="85" text-anchor="middle">160</text>
+<text x="319" y="85" text-anchor="middle">180</text>
 <path d="M433 93v580" stroke="#d4dce7"/>
-<text x="433" y="85" text-anchor="middle">320</text>
+<text x="433" y="85" text-anchor="middle">360</text>
 <path d="M547 93v580" stroke="#d4dce7"/>
-<text x="547" y="85" text-anchor="middle">480</text>
+<text x="547" y="85" text-anchor="middle">540</text>
 <path d="M661 93v580" stroke="#d4dce7"/>
-<text x="661" y="85" text-anchor="middle">640</text>
+<text x="661" y="85" text-anchor="middle">720</text>
 <path d="M775 93v580" stroke="#d4dce7"/>
-<text x="775" y="85" text-anchor="middle">800</text>
+<text x="775" y="85" text-anchor="middle">900</text>
 <text x="22" y="126">Flat</text>
-<rect x="205" y="103" width="440.77629749999915" height="15" rx="3" fill="#526993"/>
-<text x="652.7762974999991" y="116">618.6</text>
-<rect x="205" y="123" width="269.67533624999646" height="15" rx="3" fill="#008373"/>
-<text x="481.67533624999646" y="136">378.5</text>
+<rect x="205" y="103" width="399.8417633333005" height="15" rx="3" fill="#526993"/>
+<text x="611.8417633333005" y="116">631.3</text>
+<rect x="205" y="123" width="237.00125000004243" height="15" rx="3" fill="#008373"/>
+<text x="449.00125000004243" y="136">374.2</text>
 <text x="22" y="184">Wide</text>
-<rect x="205" y="161" width="507.40388250003775" height="15" rx="3" fill="#526993"/>
-<text x="719.4038825000378" y="174">712.1</text>
-<rect x="205" y="181" width="310.61736750001046" height="15" rx="3" fill="#008373"/>
-<text x="522.6173675000105" y="194">436.0</text>
+<rect x="205" y="161" width="448.57416666669747" height="15" rx="3" fill="#526993"/>
+<text x="660.5741666666975" y="174">708.3</text>
+<rect x="205" y="181" width="284.9630133333691" height="15" rx="3" fill="#008373"/>
+<text x="496.9630133333691" y="194">449.9</text>
 <text x="22" y="242">Full IRIs</text>
-<rect x="205" y="219" width="376.1881012499714" height="15" rx="3" fill="#526993"/>
-<text x="588.1881012499714" y="232">528.0</text>
-<rect x="205" y="239" width="209.17510874999152" height="15" rx="3" fill="#008373"/>
-<text x="421.1751087499915" y="252">293.6</text>
+<rect x="205" y="219" width="362.26134666666746" height="15" rx="3" fill="#526993"/>
+<text x="574.2613466666675" y="232">572.0</text>
+<rect x="205" y="239" width="185.40307666665888" height="15" rx="3" fill="#008373"/>
+<text x="397.4030766666589" y="252">292.7</text>
 <text x="22" y="300">Single node</text>
-<rect x="205" y="277" width="119.13292125005114" height="15" rx="3" fill="#526993"/>
-<text x="331.13292125005114" y="290">167.2</text>
-<rect x="205" y="297" width="79.9929449999911" height="15" rx="3" fill="#008373"/>
-<text x="291.9929449999911" y="310">112.3</text>
+<rect x="205" y="277" width="103.94051333335483" height="15" rx="3" fill="#526993"/>
+<text x="315.94051333335483" y="290">164.1</text>
+<rect x="205" y="297" width="72.08656999998311" height="15" rx="3" fill="#008373"/>
+<text x="284.0865699999831" y="310">113.8</text>
 <text x="22" y="358">Compact IRIs</text>
-<rect x="205" y="335" width="545.0625000000389" height="15" rx="3" fill="#526993"/>
-<text x="757.0625000000389" y="348">765.0</text>
-<rect x="205" y="355" width="264.66111749997935" height="15" rx="3" fill="#008373"/>
-<text x="476.66111749997935" y="368">371.5</text>
+<rect x="205" y="335" width="532.7441666666224" height="15" rx="3" fill="#526993"/>
+<text x="744.7441666666224" y="348">841.2</text>
+<rect x="205" y="355" width="259.7933333333246" height="15" rx="3" fill="#008373"/>
+<text x="471.7933333333246" y="368">410.2</text>
 <text x="22" y="416">Nested</text>
-<rect x="205" y="393" width="499.58120250002366" height="15" rx="3" fill="#526993"/>
-<text x="711.5812025000237" y="406">701.2</text>
-<rect x="205" y="413" width="320.6487262499968" height="15" rx="3" fill="#008373"/>
-<text x="532.6487262499968" y="426">450.0</text>
+<rect x="205" y="393" width="469.5981733333489" height="15" rx="3" fill="#526993"/>
+<text x="681.5981733333489" y="406">741.5</text>
+<rect x="205" y="413" width="309.552180000034" height="15" rx="3" fill="#008373"/>
+<text x="521.552180000034" y="426">488.8</text>
 <text x="22" y="474">Cold / Simple</text>
-<rect x="205" y="451" width="95.27758406250456" height="15" rx="3" fill="#526993"/>
-<text x="307.27758406250456" y="464">133.7</text>
-<rect x="205" y="471" width="84.52403531251093" height="15" rx="3" fill="#008373"/>
-<text x="296.52403531251093" y="484">118.6</text>
+<rect x="205" y="451" width="91.77726749998783" height="15" rx="3" fill="#526993"/>
+<text x="303.77726749998783" y="464">144.9</text>
+<rect x="205" y="471" width="81.87877416666123" height="15" rx="3" fill="#008373"/>
+<text x="293.87877416666123" y="484">129.3</text>
 <text x="22" y="532">Cold / Typed</text>
-<rect x="205" y="509" width="114.97820906250041" height="15" rx="3" fill="#526993"/>
-<text x="326.9782090625004" y="522">161.4</text>
-<rect x="205" y="529" width="105.30304687500376" height="15" rx="3" fill="#008373"/>
-<text x="317.30304687500376" y="542">147.8</text>
+<rect x="205" y="509" width="106.34129000000104" height="15" rx="3" fill="#526993"/>
+<text x="318.34129000000104" y="522">167.9</text>
+<rect x="205" y="529" width="101.16576916667174" height="15" rx="3" fill="#008373"/>
+<text x="313.16576916667174" y="542">159.7</text>
 <text x="22" y="590">Cold / Prefix</text>
-<rect x="205" y="567" width="108.48332624999756" height="15" rx="3" fill="#526993"/>
-<text x="320.48332624999756" y="580">152.3</text>
-<rect x="205" y="587" width="96.77679093749816" height="15" rx="3" fill="#008373"/>
-<text x="308.77679093749816" y="600">135.8</text>
+<rect x="205" y="567" width="96.3972916666633" height="15" rx="3" fill="#526993"/>
+<text x="308.3972916666633" y="580">152.2</text>
+<rect x="205" y="587" width="87.09454333332661" height="15" rx="3" fill="#008373"/>
+<text x="299.0945433333266" y="600">137.5</text>
 <text x="22" y="648">Cold / Protected</text>
-<rect x="205" y="625" width="126.22605468749754" height="15" rx="3" fill="#526993"/>
-<text x="338.22605468749754" y="638">177.2</text>
-<rect x="205" y="645" width="116.60358187500151" height="15" rx="3" fill="#008373"/>
-<text x="328.6035818750015" y="658">163.7</text>
+<rect x="205" y="625" width="112.49187499999232" height="15" rx="3" fill="#526993"/>
+<text x="324.4918749999923" y="638">177.6</text>
+<rect x="205" y="645" width="104.148373333334" height="15" rx="3" fill="#008373"/>
+<text x="316.148373333334" y="658">164.4</text>
 </g></svg>

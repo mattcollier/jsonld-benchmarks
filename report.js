@@ -68,7 +68,7 @@ function localRevision(cwd) {
 }
 
 module.exports = (results, checkout) => {
-  const {rdf, verify, scoped, expand} = results;
+  const {rdf, verify, scoped, expand, multivalue} = results;
   const arrays = expand.filter(row => row.name.startsWith('Array / '));
   const documents = expand.filter(row => !row.name.startsWith('Array / '));
   const names = new Set(verify.map(row => row.name));
@@ -96,6 +96,10 @@ module.exports = (results, checkout) => {
     '![Conversion time by credential](results/rdf.svg)',
     table(rdf),
     'The standalone proof and DID document are controls excluded from both totals.',
+    '### RDF conversion of multi-valued properties',
+    'The chart shows 500 inputs on one property. The first five cases start with expanded JSON-LD. “With expansion” includes expansion of 500 unique strings. The table also includes three controls.',
+    '![RDF conversion with 500 values](results/multivalue.svg)',
+    table(multivalue),
     '### Ed25519Signature2020 verification',
     '![Signature verification time by credential](results/verify.svg)',
     table(verify),
@@ -126,6 +130,10 @@ module.exports = (results, checkout) => {
     chart('JSON-LD expansion', documents, 'document'));
   fs.writeFileSync('results/arrays.svg',
     chart('Array expansion', arrays, 'document'));
+  const large = multivalue.filter(row =>
+    !['Many subjects', 'Ten values', 'One value'].includes(row.name));
+  fs.writeFileSync('results/multivalue.svg',
+    chart('RDF conversion · 500 values', large, 'document'));
   fs.writeFileSync('results/run.json',
     JSON.stringify({meta, results}, null, 2) + '\n');
   fs.writeFileSync('README.md', readme.replace(section,

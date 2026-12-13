@@ -11,38 +11,38 @@
 <path d="M205 93v290" stroke="#d4dce7"/>
 <text x="205" y="85" text-anchor="middle">0</text>
 <path d="M319 93v290" stroke="#d4dce7"/>
-<text x="319" y="85" text-anchor="middle">220</text>
+<text x="319" y="85" text-anchor="middle">200</text>
 <path d="M433 93v290" stroke="#d4dce7"/>
-<text x="433" y="85" text-anchor="middle">440</text>
+<text x="433" y="85" text-anchor="middle">400</text>
 <path d="M547 93v290" stroke="#d4dce7"/>
-<text x="547" y="85" text-anchor="middle">660</text>
+<text x="547" y="85" text-anchor="middle">600</text>
 <path d="M661 93v290" stroke="#d4dce7"/>
-<text x="661" y="85" text-anchor="middle">880</text>
+<text x="661" y="85" text-anchor="middle">800</text>
 <path d="M775 93v290" stroke="#d4dce7"/>
-<text x="775" y="85" text-anchor="middle">1100</text>
+<text x="775" y="85" text-anchor="middle">1000</text>
 <text x="22" y="126">Array / Strings</text>
-<rect x="205" y="103" width="147.0340909090603" height="15" rx="3" fill="#526993"/>
-<text x="359.0340909090603" y="116">283.7</text>
-<rect x="205" y="123" width="61.90109318180765" height="15" rx="3" fill="#008373"/>
-<text x="273.90109318180765" y="136">119.5</text>
+<rect x="205" y="103" width="166.03323375001537" height="15" rx="3" fill="#526993"/>
+<text x="378.03323375001537" y="116">291.3</text>
+<rect x="205" y="123" width="69.51919500006056" height="15" rx="3" fill="#008373"/>
+<text x="281.51919500006056" y="136">122.0</text>
 <text x="22" y="184">Array / Mixed values</text>
-<rect x="205" y="161" width="160.44476590911927" height="15" rx="3" fill="#526993"/>
-<text x="372.44476590911927" y="174">309.6</text>
-<rect x="205" y="181" width="106.28122840911578" height="15" rx="3" fill="#008373"/>
-<text x="318.2812284091158" y="194">205.1</text>
+<rect x="205" y="161" width="159.52283625004156" height="15" rx="3" fill="#526993"/>
+<text x="371.52283625004156" y="174">279.9</text>
+<rect x="205" y="181" width="123.05466375004812" height="15" rx="3" fill="#008373"/>
+<text x="335.0546637500481" y="194">215.9</text>
 <text x="22" y="242">Array / Nested pairs</text>
-<rect x="205" y="219" width="539.9185090908749" height="15" rx="3" fill="#526993"/>
-<text x="751.9185090908749" y="232">1041.9</text>
-<rect x="205" y="239" width="143.9708590909246" height="15" rx="3" fill="#008373"/>
-<text x="355.9708590909246" y="252">277.8</text>
+<rect x="205" y="219" width="568.9668749999839" height="15" rx="3" fill="#526993"/>
+<text x="780.9668749999839" y="232">998.2</text>
+<rect x="205" y="239" width="163.60481999998228" height="15" rx="3" fill="#008373"/>
+<text x="375.6048199999823" y="252">287.0</text>
 <text x="22" y="300">Array / Objects</text>
-<rect x="205" y="277" width="127.78311818184937" height="15" rx="3" fill="#526993"/>
-<text x="339.7831181818494" y="290">246.6</text>
-<rect x="205" y="297" width="94.27670454545643" height="15" rx="3" fill="#008373"/>
-<text x="306.2767045454564" y="310">181.9</text>
+<rect x="205" y="277" width="136.9038824999859" height="15" rx="3" fill="#526993"/>
+<text x="348.9038824999859" y="290">240.2</text>
+<rect x="205" y="297" width="103.97448375000863" height="15" rx="3" fill="#008373"/>
+<text x="315.97448375000863" y="310">182.4</text>
 <text x="22" y="358">Array / Numbers</text>
-<rect x="205" y="335" width="106.27857272728227" height="15" rx="3" fill="#526993"/>
-<text x="318.27857272728227" y="348">205.1</text>
-<rect x="205" y="355" width="35.88946704545398" height="15" rx="3" fill="#008373"/>
-<text x="247.88946704545398" y="368">69.3</text>
+<rect x="205" y="335" width="115.36864125002921" height="15" rx="3" fill="#526993"/>
+<text x="327.3686412500292" y="348">202.4</text>
+<rect x="205" y="355" width="40.19390624999119" height="15" rx="3" fill="#008373"/>
+<text x="252.1939062499912" y="368">70.5</text>
 </g></svg>

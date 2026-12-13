@@ -5,6 +5,7 @@
     "benchmark": "node benchmark.js",
     "benchmark:expand": "node expansion.js",
     "benchmark:scoped": "node scoped-contexts.js",
+    "benchmark:multivalue": "node benchmark.js multivalue",
     "benchmark:rdf": "node benchmark.js rdf",
     "benchmark:verify": "node benchmark.js verify",
     "report": "node benchmark.js report"

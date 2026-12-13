@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 466" role="img">
+<title>RDF conversion · 500 values in microseconds per document, lower is better</title>
+<rect width="100%" height="100%" fill="#f6f8fc" rx="14"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#152944">
+<text x="22" y="34" font-weight="bold" font-size="21">RDF conversion · 500 values</text>
+<text x="22" y="59">µs per document · lower is better</text>
+<rect x="543" y="28" width="18" height="12" fill="#526993"/>
+<text x="569" y="40">Reference</text>
+<rect x="693" y="28" width="18" height="12" fill="#008373"/>
+<text x="719" y="40">Candidate</text>
+<path d="M205 93v348" stroke="#d4dce7"/>
+<text x="205" y="85" text-anchor="middle">0</text>
+<path d="M319 93v348" stroke="#d4dce7"/>
+<text x="319" y="85" text-anchor="middle">700</text>
+<path d="M433 93v348" stroke="#d4dce7"/>
+<text x="433" y="85" text-anchor="middle">1400</text>
+<path d="M547 93v348" stroke="#d4dce7"/>
+<text x="547" y="85" text-anchor="middle">2100</text>
+<path d="M661 93v348" stroke="#d4dce7"/>
+<text x="661" y="85" text-anchor="middle">2800</text>
+<path d="M775 93v348" stroke="#d4dce7"/>
+<text x="775" y="85" text-anchor="middle">3500</text>
+<text x="22" y="126">Unique strings</text>
+<rect x="205" y="103" width="521.3848628571318" height="15" rx="3" fill="#526993"/>
+<text x="733.3848628571318" y="116">3201.5</text>
+<rect x="205" y="123" width="12.890631428568412" height="15" rx="3" fill="#008373"/>
+<text x="224.8906314285684" y="136">79.2</text>
+<text x="22" y="184">Unique numbers</text>
+<rect x="205" y="161" width="516.1553571428236" height="15" rx="3" fill="#526993"/>
+<text x="728.1553571428236" y="174">3169.4</text>
+<rect x="205" y="181" width="15.437500000009862" height="15" rx="3" fill="#008373"/>
+<text x="227.43750000000986" y="194">94.8</text>
+<text x="22" y="242">Language tags</text>
+<rect x="205" y="219" width="196.504796571459" height="15" rx="3" fill="#526993"/>
+<text x="408.504796571459" y="232">1206.6</text>
+<rect x="205" y="239" width="8.919132000035972" height="15" rx="3" fill="#008373"/>
+<text x="220.91913200003597" y="252">54.8</text>
+<text x="22" y="300">Repeated numbers</text>
+<rect x="205" y="277" width="17.239788428559365" height="15" rx="3" fill="#526993"/>
+<text x="229.23978842855936" y="290">105.9</text>
+<rect x="205" y="297" width="4.848737571429552" height="15" rx="3" fill="#008373"/>
+<text x="216.84873757142955" y="310">29.8</text>
+<text x="22" y="358">Node references</text>
+<rect x="205" y="335" width="537.4828571428484" height="15" rx="3" fill="#526993"/>
+<text x="749.4828571428484" y="348">3300.3</text>
+<rect x="205" y="355" width="31.060439999995907" height="15" rx="3" fill="#008373"/>
+<text x="243.0604399999959" y="368">190.7</text>
+<text x="22" y="416">With expansion</text>
+<rect x="205" y="393" width="568.8034342856865" height="15" rx="3" fill="#526993"/>
+<text x="780.8034342856865" y="406">3492.7</text>
+<rect x="205" y="413" width="19.522500000052133" height="15" rx="3" fill="#008373"/>
+<text x="231.52250000005213" y="426">119.9</text>
+</g></svg>

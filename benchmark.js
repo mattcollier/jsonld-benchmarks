@@ -14,6 +14,7 @@ const {scoped} = require('./scoped-contexts');
 const docs = require('./fixtures/credentials.json');
 
 const {expand} = require('./expansion');
+const {multivalue} = require('./multivalue');
 const path = require('node:path');
 const checkout = process.argv[3];
 const packages = [
@@ -110,7 +111,8 @@ async function verify() {
 async function main(mode = 'all') {
   const tasks = {
     scoped: () => scoped(processors), rdf: convert, verify,
-    expand: () => expand(packages)
+    expand: () => expand(packages),
+    multivalue: () => multivalue(processors)
   };
   assert.ok(['all', 'report', ...Object.keys(tasks)].includes(mode));
   const results = {};
