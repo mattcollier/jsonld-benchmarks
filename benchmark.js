@@ -18,12 +18,21 @@ const {multivalue} = require('./multivalue');
 const path = require('node:path');
 const checkout = process.argv[3];
 const reference = process.argv[4];
+const single = reference === '--single';
+if(single) {
+  assert.ok(['rdf', 'frozen'].includes(process.argv[2]));
+}
 const packages = [
-  checkout ? path.resolve(checkout) + path.sep : 'jsonld-candidate',
-  reference ? path.resolve(reference) + path.sep : 'jsonld-reference'
+  checkout ? path.resolve(checkout) + path.sep : 'jsonld-candidate'
 ];
+if(!single) {
+  packages.push(reference ?
+    path.resolve(reference) + path.sep : 'jsonld-reference');
+}
 const processors = packages.map(pkg => require(pkg));
-assert.notEqual(...processors);
+if(!single) {
+  assert.notEqual(...processors);
+}
 const credentials = {
   degree: 'University degree', vc2: 'Alumni (VC 2.0)', status: 'Status list',
   badge: 'Open Badge', citizen: 'Citizenship', resident: 'Permanent resident',
@@ -42,6 +51,18 @@ async function documentLoader(url) {
   }
   return {document: local.get(url), documentUrl: url, contextUrl: null,
     tag: 'static'};
+}
+
+// Only freeze private copies of the local loader fixtures. Inline contexts
+// in the credentials and the standard timing suite stay mutable.
+function freezeJson(value) {
+  if(value && typeof value === 'object') {
+    for(const child of Object.values(value)) {
+      freezeJson(child);
+    }
+    Object.freeze(value);
+  }
+  return value;
 }
 
 async function convert() {
@@ -158,6 +179,16 @@ async function allocations() {
 async function main(mode = 'all') {
   if(mode === 'memory') {
     return allocations();
+  }
+  if(mode === 'frozen') {
+    for(const [url, doc] of local) {
+      local.set(url, freezeJson(structuredClone(doc)));
+    }
+    mode = 'rdf';
+  }
+  if(single) {
+    console.log(JSON.stringify(await convert()));
+    return;
   }
   const tasks = {
     scoped: () => scoped(processors), rdf: convert, verify,
