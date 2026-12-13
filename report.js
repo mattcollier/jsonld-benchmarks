@@ -67,7 +67,7 @@ function localRevision(cwd) {
   return git('rev-parse', 'HEAD');
 }
 
-module.exports = (results, checkout) => {
+module.exports = (results, checkout, reference) => {
   const {rdf, verify, scoped, expand, multivalue, contexts} = results;
   const arrays = expand.filter(row => row.name.startsWith('Array / '));
   const documents = expand.filter(row => !row.name.startsWith('Array / '));
@@ -77,7 +77,7 @@ module.exports = (results, checkout) => {
   const meta = {
     date: new Date().toISOString(), node: process.version, cpu: os.cpus()[0].model,
     platform: process.platform, arch: process.arch,
-    reference: revision('reference'),
+    reference: reference ? localRevision(reference) : revision('reference'),
     candidate: checkout ? localRevision(checkout) : revision('candidate'),
     candidateSource: checkout ? 'local checkout' : 'npm snapshot'
   };

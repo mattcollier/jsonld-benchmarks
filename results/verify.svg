@@ -11,48 +11,48 @@
 <path d="M205 93v406" stroke="#d4dce7"/>
 <text x="205" y="85" text-anchor="middle">0</text>
 <path d="M319 93v406" stroke="#d4dce7"/>
-<text x="319" y="85" text-anchor="middle">200</text>
+<text x="319" y="85" text-anchor="middle">180</text>
 <path d="M433 93v406" stroke="#d4dce7"/>
-<text x="433" y="85" text-anchor="middle">400</text>
+<text x="433" y="85" text-anchor="middle">360</text>
 <path d="M547 93v406" stroke="#d4dce7"/>
-<text x="547" y="85" text-anchor="middle">600</text>
+<text x="547" y="85" text-anchor="middle">540</text>
 <path d="M661 93v406" stroke="#d4dce7"/>
-<text x="661" y="85" text-anchor="middle">800</text>
+<text x="661" y="85" text-anchor="middle">720</text>
 <path d="M775 93v406" stroke="#d4dce7"/>
-<text x="775" y="85" text-anchor="middle">1000</text>
+<text x="775" y="85" text-anchor="middle">900</text>
 <text x="22" y="126">University degree</text>
-<rect x="205" y="103" width="227.6793750000038" height="15" rx="3" fill="#526993"/>
-<text x="439.6793750000038" y="116">399.4</text>
-<rect x="205" y="123" width="85.56729800000721" height="15" rx="3" fill="#008373"/>
-<text x="297.5672980000072" y="136">150.1</text>
+<rect x="205" y="103" width="263.32767111110724" height="15" rx="3" fill="#526993"/>
+<text x="475.32767111110724" y="116">415.8</text>
+<rect x="205" y="123" width="93.84591888889139" height="15" rx="3" fill="#008373"/>
+<text x="305.8459188888914" y="136">148.2</text>
 <text x="22" y="184">Alumni (VC 2.0)</text>
-<rect x="205" y="161" width="187.7635479999958" height="15" rx="3" fill="#526993"/>
-<text x="399.7635479999958" y="174">329.4</text>
-<rect x="205" y="181" width="78.09712499999523" height="15" rx="3" fill="#008373"/>
-<text x="290.09712499999523" y="194">137.0</text>
+<rect x="205" y="161" width="212.83519222222066" height="15" rx="3" fill="#526993"/>
+<text x="424.83519222222066" y="174">336.1</text>
+<rect x="205" y="181" width="86.33828000000904" height="15" rx="3" fill="#008373"/>
+<text x="298.33828000000904" y="194">136.3</text>
 <text x="22" y="242">Status list</text>
-<rect x="205" y="219" width="221.0444230000021" height="15" rx="3" fill="#526993"/>
-<text x="433.0444230000021" y="232">387.8</text>
-<rect x="205" y="239" width="79.83720200000198" height="15" rx="3" fill="#008373"/>
-<text x="291.837202000002" y="252">140.1</text>
+<rect x="205" y="219" width="240.1644122222226" height="15" rx="3" fill="#526993"/>
+<text x="452.1644122222226" y="232">379.2</text>
+<rect x="205" y="239" width="85.11736111111378" height="15" rx="3" fill="#008373"/>
+<text x="297.1173611111138" y="252">134.4</text>
 <text x="22" y="300">Open Badge</text>
-<rect x="205" y="277" width="526.5248269999884" height="15" rx="3" fill="#526993"/>
-<text x="738.5248269999884" y="290">923.7</text>
-<rect x="205" y="297" width="123.74302899998474" height="15" rx="3" fill="#008373"/>
-<text x="335.74302899998474" y="310">217.1</text>
+<rect x="205" y="277" width="568.6550322222218" height="15" rx="3" fill="#526993"/>
+<text x="780.6550322222218" y="290">897.9</text>
+<rect x="205" y="297" width="102.04232888888833" height="15" rx="3" fill="#008373"/>
+<text x="314.04232888888833" y="310">161.1</text>
 <text x="22" y="358">Citizenship</text>
-<rect x="205" y="335" width="229.8240000000087" height="15" rx="3" fill="#526993"/>
-<text x="441.8240000000087" y="348">403.2</text>
-<rect x="205" y="355" width="81.97550000000774" height="15" rx="3" fill="#008373"/>
-<text x="293.97550000000774" y="368">143.8</text>
+<rect x="205" y="335" width="239.5442522222139" height="15" rx="3" fill="#526993"/>
+<text x="451.5442522222139" y="348">378.2</text>
+<rect x="205" y="355" width="90.9475322222271" height="15" rx="3" fill="#008373"/>
+<text x="302.9475322222271" y="368">143.6</text>
 <text x="22" y="416">Permanent resident</text>
-<rect x="205" y="393" width="229.91345199999887" height="15" rx="3" fill="#526993"/>
-<text x="441.91345199999887" y="406">403.4</text>
-<rect x="205" y="413" width="84.15337500001078" height="15" rx="3" fill="#008373"/>
-<text x="296.1533750000108" y="426">147.6</text>
+<rect x="205" y="393" width="251.108749999998" height="15" rx="3" fill="#526993"/>
+<text x="463.108749999998" y="406">396.5</text>
+<rect x="205" y="413" width="91.73041666666296" height="15" rx="3" fill="#008373"/>
+<text x="303.73041666666296" y="426">144.8</text>
 <text x="22" y="474">European learning</text>
-<rect x="205" y="451" width="234.8209999999899" height="15" rx="3" fill="#526993"/>
-<text x="446.8209999999899" y="464">412.0</text>
-<rect x="205" y="471" width="88.99520199999279" height="15" rx="3" fill="#008373"/>
-<text x="300.9952019999928" y="484">156.1</text>
+<rect x="205" y="451" width="262.6354166666513" height="15" rx="3" fill="#526993"/>
+<text x="474.6354166666513" y="464">414.7</text>
+<rect x="205" y="471" width="96.9395833333349" height="15" rx="3" fill="#008373"/>
+<text x="308.9395833333349" y="484">153.1</text>
 </g></svg>

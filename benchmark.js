@@ -17,10 +17,10 @@ const {expand, measureContexts} = require('./expansion');
 const {multivalue} = require('./multivalue');
 const path = require('node:path');
 const checkout = process.argv[3];
+const reference = process.argv[4];
 const packages = [
   checkout ? path.resolve(checkout) + path.sep : 'jsonld-candidate',
-  process.argv[2] === 'memory' && process.argv[4] ?
-    path.resolve(process.argv[4]) + path.sep : 'jsonld-reference'
+  reference ? path.resolve(reference) + path.sep : 'jsonld-reference'
 ];
 const processors = packages.map(pkg => require(pkg));
 assert.notEqual(...processors);
@@ -175,7 +175,7 @@ async function main(mode = 'all') {
     }
   }
   if(mode === 'report') {
-    require('./report')(results, checkout);
+    require('./report')(results, checkout, reference);
   }
 }
 
