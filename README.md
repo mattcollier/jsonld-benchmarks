@@ -1,5 +1,7 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
+[Base58 conversion and end-to-end Ed25519 measurements](BASE58.md)
+
 [Ed25519 key import and export measurements](ED25519.md)
 
 [Final ECDSA verifier reuse measurements and compatibility tests](VERIFIER.md)
