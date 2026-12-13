@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const old = require('base58-universal');
-const fast = require('./experiments/base58.mjs');
+const fast = require(process.env.BASE58_PR || './experiments/base58.mjs');
 let seed = 42;
 function random() {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
