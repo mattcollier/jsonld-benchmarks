@@ -37,7 +37,7 @@ function definitions(kind) {
   return {'@context': context, p1: 'urn:test'};
 }
 
-async function run(builds, name, doc, cold) {
+async function run(builds, name, doc, cold, iterations = cold ? 40 : 10) {
   const jobs = builds.map(({jsonld, ContextResolver}) => () => {
     const options = {safe: true};
     if(cold) {
@@ -48,7 +48,7 @@ async function run(builds, name, doc, cold) {
   const expected = await jobs.at(-1)();
   assert.equal(expected.length, doc['@graph']?.length ?? 1);
   return measure({
-    name, jobs, iterations: cold ? 40 : 10,
+    name, jobs, iterations,
     check: result => assert.deepEqual(result, expected)
   });
 }
@@ -67,6 +67,18 @@ exports.expand = async function(packages) {
   }
   for(const kind of ['Simple', 'Typed', 'Prefix', 'Protected']) {
     rows.push(await run(builds, 'Cold / ' + kind, definitions(kind), true));
+  }
+  const mixed = [null, false, 42, 'ok', {'@value': 'v'}];
+  for(const [name, size, makeItem] of [
+    ['Strings', 1000, i => 'value' + i],
+    ['Mixed values', 1000, i => mixed[i % mixed.length]],
+    ['Nested pairs', 1000, i => [i, i + 1]],
+    ['Objects', 250, i => ({v: i})],
+    ['Numbers', 1000, i => i]
+  ]) {
+    const v = Array.from({length: size}, (_, i) => makeItem(i));
+    const doc = {'@context': {v: 'urn:v'}, v};
+    rows.push(await run(builds, 'Array / ' + name, doc, false, 8));
   }
   return rows;
 };

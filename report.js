@@ -69,6 +69,8 @@ function localRevision(cwd) {
 
 module.exports = (results, checkout) => {
   const {rdf, verify, scoped, expand} = results;
+  const arrays = expand.filter(row => row.name.startsWith('Array / '));
+  const documents = expand.filter(row => !row.name.startsWith('Array / '));
   const names = new Set(verify.map(row => row.name));
   const conversions = rdf.filter(row => names.has(row.name));
   const revision = key => dependencies['jsonld-' + key].split('/').at(-1);
@@ -103,7 +105,11 @@ module.exports = (results, checkout) => {
     '### JSON-LD expansion',
     'The first six cases use warm contexts. Each cold case creates a new resolver and cache for every call.',
     '![Expansion time by document and context shape](results/expand.svg)',
-    table(expand),
+    table(documents),
+    '### Array expansion',
+    'Each call expands one document. Nested pairs produce 2,000 values in order. The object case uses 250 items and the other cases use 1,000.',
+    '![Array expansion by element type](results/arrays.svg)',
+    table(arrays),
     'Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)'
   ].join('\n\n');
   const readme = fs.readFileSync('README.md', 'utf8');
@@ -117,7 +123,9 @@ module.exports = (results, checkout) => {
   fs.writeFileSync('results/scoped.svg',
     chart('Scoped contexts · JSON-LD to RDF', scoped, 'graph'));
   fs.writeFileSync('results/expand.svg',
-    chart('JSON-LD expansion', expand, 'document'));
+    chart('JSON-LD expansion', documents, 'document'));
+  fs.writeFileSync('results/arrays.svg',
+    chart('Array expansion', arrays, 'document'));
   fs.writeFileSync('results/run.json',
     JSON.stringify({meta, results}, null, 2) + '\n');
   fs.writeFileSync('README.md', readme.replace(section,

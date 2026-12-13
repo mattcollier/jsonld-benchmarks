@@ -1,27 +1,30 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
-This suite compares two jsonld.js builds across 31 workloads. It measures
+This suite compares two jsonld.js builds across 36 workloads. It measures
 property expansion, scoped contexts, credential conversion and
 Ed25519Signature2020 verification. Each workload checks correctness as it runs.
 
 The latest optimization work reuses type scopes across siblings, shares
 read-only term tables when leaving a scope, and avoids sorting and expanding
 property keys twice when the context stays the same. It also reduces string
-allocations and repeated validation work during term definition.
+allocations and repeated validation work during term definition. Scalar
+values can reuse the expanded property without an asynchronous call per
+value. Flattening nested arrays now appends items without copying the
+accumulated output for every inner array.
 
 <!-- report -->
 ## Run report
 
-2026-12-12 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
+2026-12-13 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
 
-Reference `7a93609` → candidate `c72b510` (local checkout).
+Reference `7a93609` → candidate `8456b19` (local checkout).
 
-Across seven credentials, conversion took **74.4% less time** and verification took **57.8% less time**.
+Across seven credentials, conversion took **73.5% less time** and verification took **58.1% less time**.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| JSON-LD to RDF | 1078.98 | 275.72 | 74.4% | 3.91× |
-| Signature verification | 3184.16 | 1344.35 | 57.8% | 2.37× |
+| JSON-LD to RDF | 1062.38 | 281.96 | 73.5% | 3.77× |
+| Signature verification | 3113.50 | 1304.26 | 58.1% | 2.39× |
 
 Each total sums the seven per-credential medians, counting each credential once. Verification includes RDF conversion. The two totals overlap and should not be added.
 
@@ -31,15 +34,15 @@ Each total sums the seven per-credential medians, counting each credential once.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 136.14 | 43.28 | 68.2% | 3.15× |
-| Alumni (VC 2.0) | 68.74 | 27.37 | 60.2% | 2.51× |
-| Status list | 100.60 | 31.89 | 68.3% | 3.15× |
-| Open Badge | 454.57 | 77.72 | 82.9% | 5.85× |
-| Citizenship | 107.81 | 29.45 | 72.7% | 3.66× |
-| Permanent resident | 104.51 | 32.87 | 68.5% | 3.18× |
-| European learning | 106.62 | 33.14 | 68.9% | 3.22× |
-| Data integrity proof | 137.41 | 41.89 | 69.5% | 3.28× |
-| DID | 10.16 | 8.31 | 18.2% | 1.22× |
+| University degree | 138.01 | 42.84 | 69.0% | 3.22× |
+| Alumni (VC 2.0) | 66.53 | 25.39 | 61.8% | 2.62× |
+| Status list | 99.61 | 29.84 | 70.0% | 3.34× |
+| Open Badge | 446.06 | 87.17 | 80.5% | 5.12× |
+| Citizenship | 102.30 | 31.90 | 68.8% | 3.21× |
+| Permanent resident | 105.98 | 31.70 | 70.1% | 3.34× |
+| European learning | 103.89 | 33.11 | 68.1% | 3.14× |
+| Data integrity proof | 137.41 | 38.41 | 72.0% | 3.58× |
+| DID | 8.82 | 7.39 | 16.2% | 1.19× |
 
 The standalone proof and DID document are controls excluded from both totals.
 
@@ -49,13 +52,13 @@ The standalone proof and DID document are controls excluded from both totals.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 405.53 | 203.06 | 49.9% | 2.00× |
-| Alumni (VC 2.0) | 336.59 | 174.46 | 48.2% | 1.93× |
-| Status list | 371.00 | 182.06 | 50.9% | 2.04× |
-| Open Badge | 881.17 | 242.33 | 72.5% | 3.64× |
-| Citizenship | 407.19 | 174.80 | 57.1% | 2.33× |
-| Permanent resident | 400.73 | 181.78 | 54.6% | 2.20× |
-| European learning | 381.94 | 185.86 | 51.3% | 2.05× |
+| University degree | 408.25 | 195.01 | 52.2% | 2.09× |
+| Alumni (VC 2.0) | 327.28 | 165.41 | 49.5% | 1.98× |
+| Status list | 367.40 | 180.44 | 50.9% | 2.04× |
+| Open Badge | 863.17 | 234.72 | 72.8% | 3.68× |
+| Citizenship | 365.96 | 173.27 | 52.7% | 2.11× |
+| Permanent resident | 388.98 | 176.56 | 54.6% | 2.20× |
+| European learning | 392.46 | 178.84 | 54.4% | 2.19× |
 
 ### Scoped contexts
 
@@ -63,11 +66,11 @@ The standalone proof and DID document are controls excluded from both totals.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| 5 terms / 0 scoped | 17.70 | 16.79 | 5.2% | 1.05× |
-| 100 terms / 0 scoped | 23.52 | 22.19 | 5.6% | 1.06× |
-| 100 terms / 1 scoped | 68.90 | 31.19 | 54.7% | 2.21× |
-| 100 terms / 10 scoped | 379.70 | 36.34 | 90.4% | 10.45× |
-| 500 terms / 10 scoped | 1704.00 | 101.76 | 94.0% | 16.75× |
+| 5 terms / 0 scoped | 17.17 | 14.68 | 14.5% | 1.17× |
+| 100 terms / 0 scoped | 22.43 | 20.37 | 9.2% | 1.10× |
+| 100 terms / 1 scoped | 71.47 | 30.06 | 57.9% | 2.38× |
+| 100 terms / 10 scoped | 378.15 | 32.77 | 91.3% | 11.54× |
+| 500 terms / 10 scoped | 1676.71 | 101.81 | 93.9% | 16.47× |
 
 ### JSON-LD expansion
 
@@ -77,23 +80,37 @@ The first six cases use warm contexts. Each cold case creates a new resolver and
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Flat | 597.83 | 488.81 | 18.2% | 1.22× |
-| Wide | 715.49 | 574.74 | 19.7% | 1.24× |
-| Full IRIs | 555.65 | 416.01 | 25.1% | 1.34× |
-| Single node | 167.04 | 138.17 | 17.3% | 1.21× |
-| Compact IRIs | 776.21 | 632.52 | 18.5% | 1.23× |
-| Nested | 673.31 | 551.19 | 18.1% | 1.22× |
-| Cold / Simple | 136.78 | 118.28 | 13.5% | 1.16× |
-| Cold / Typed | 162.79 | 146.88 | 9.8% | 1.11× |
-| Cold / Prefix | 153.75 | 138.02 | 10.2% | 1.11× |
-| Cold / Protected | 177.69 | 162.89 | 8.3% | 1.09× |
+| Flat | 618.63 | 378.49 | 38.8% | 1.63× |
+| Wide | 712.15 | 435.95 | 38.8% | 1.63× |
+| Full IRIs | 527.98 | 293.58 | 44.4% | 1.80× |
+| Single node | 167.20 | 112.27 | 32.9% | 1.49× |
+| Compact IRIs | 765.00 | 371.45 | 51.4% | 2.06× |
+| Nested | 701.17 | 450.03 | 35.8% | 1.56× |
+| Cold / Simple | 133.72 | 118.63 | 11.3% | 1.13× |
+| Cold / Typed | 161.37 | 147.79 | 8.4% | 1.09× |
+| Cold / Prefix | 152.26 | 135.83 | 10.8% | 1.12× |
+| Cold / Protected | 177.16 | 163.65 | 7.6% | 1.08× |
+
+### Array expansion
+
+Each call expands one document. Nested pairs produce 2,000 values in order. The object case uses 250 items and the other cases use 1,000.
+
+![Array expansion by element type](results/arrays.svg)
+
+| Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
+| --- | ---: | ---: | ---: | ---: |
+| Array / Strings | 283.75 | 119.46 | 57.9% | 2.38× |
+| Array / Mixed values | 309.63 | 205.10 | 33.8% | 1.51× |
+| Array / Nested pairs | 1041.95 | 277.84 | 73.3% | 3.75× |
+| Array / Objects | 246.60 | 181.94 | 26.2% | 1.36× |
+| Array / Numbers | 205.10 | 69.26 | 66.2% | 2.96× |
 
 Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)
 <!-- end report -->
 
 ## Run the benchmarks
 
-Use Node.js 22.12+ and npm. These commands run all 31 cases against the
+Use Node.js 22.12+ and npm. These commands run all 36 cases against the
 **installed snapshots**. They leave the recorded results unchanged.
 
 ```sh
@@ -117,7 +134,7 @@ npm run report -- ../jsonld.js
 This replaces the candidate for all four groups and keeps the installed
 reference. The report records the checkout's Git revision. Running
 `npm run report` without a path uses both installed snapshots instead.
-Both forms rewrite the report, four SVG charts and raw batch timings.
+Both forms rewrite the report, five SVG charts and raw batch timings.
 
 ### Installed snapshots
 
@@ -143,7 +160,12 @@ batch. Flat, full IRI, compact IRI and nested inputs have 100 nodes with
 10 properties each. Wide uses 10 nodes with 100 properties each. Single
 node uses 200 properties. The four cold cases define 250 terms and use
 one of them, creating a fresh context resolver and cache for each of 40
-calls per batch. All cases compare expanded output after each batch.
+calls per batch.
+
+The five array cases use eight calls per batch with warm contexts. Mixed
+arrays repeat null, false, a number, a string and an explicit value object.
+The nested case uses 1,000 two-number arrays. Each case compares the final
+expanded output of every batch with the reference.
 
 ## Scoped context microbenchmarks
 
