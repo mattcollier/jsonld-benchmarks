@@ -11,43 +11,43 @@
 <path d="M205 93v348" stroke="#d4dce7"/>
 <text x="205" y="85" text-anchor="middle">0</text>
 <path d="M319 93v348" stroke="#d4dce7"/>
-<text x="319" y="85" text-anchor="middle">700</text>
+<text x="319" y="85" text-anchor="middle">720</text>
 <path d="M433 93v348" stroke="#d4dce7"/>
-<text x="433" y="85" text-anchor="middle">1400</text>
+<text x="433" y="85" text-anchor="middle">1440</text>
 <path d="M547 93v348" stroke="#d4dce7"/>
-<text x="547" y="85" text-anchor="middle">2100</text>
+<text x="547" y="85" text-anchor="middle">2160</text>
 <path d="M661 93v348" stroke="#d4dce7"/>
-<text x="661" y="85" text-anchor="middle">2800</text>
+<text x="661" y="85" text-anchor="middle">2880</text>
 <path d="M775 93v348" stroke="#d4dce7"/>
-<text x="775" y="85" text-anchor="middle">3500</text>
+<text x="775" y="85" text-anchor="middle">3600</text>
 <text x="22" y="126">Unique strings</text>
-<rect x="205" y="103" width="508.37664857140874" height="15" rx="3" fill="#526993"/>
-<text x="720.3766485714087" y="116">3121.6</text>
-<rect x="205" y="123" width="12.569422857167012" height="15" rx="3" fill="#008373"/>
-<text x="224.569422857167" y="136">77.2</text>
+<rect x="205" y="103" width="501.3690972221942" height="15" rx="3" fill="#526993"/>
+<text x="713.3690972221942" y="116">3166.5</text>
+<rect x="205" y="123" width="11.82443888887974" height="15" rx="3" fill="#008373"/>
+<text x="223.82443888887974" y="136">74.7</text>
 <text x="22" y="184">Unique numbers</text>
-<rect x="205" y="161" width="509.2022799999878" height="15" rx="3" fill="#526993"/>
-<text x="721.2022799999878" y="174">3126.7</text>
-<rect x="205" y="181" width="14.851648571436414" height="15" rx="3" fill="#008373"/>
-<text x="226.8516485714364" y="194">91.2</text>
+<rect x="205" y="161" width="498.8665861111132" height="15" rx="3" fill="#526993"/>
+<text x="710.8665861111132" y="174">3150.7</text>
+<rect x="205" y="181" width="14.810763888906166" height="15" rx="3" fill="#008373"/>
+<text x="226.81076388890617" y="194">93.5</text>
 <text x="22" y="242">Language tags</text>
-<rect x="205" y="219" width="201.36471428570906" height="15" rx="3" fill="#526993"/>
-<text x="413.36471428570906" y="232">1236.4</text>
-<rect x="205" y="239" width="8.661264000009396" height="15" rx="3" fill="#008373"/>
-<text x="220.6612640000094" y="252">53.2</text>
+<rect x="205" y="219" width="191.84062500001494" height="15" rx="3" fill="#526993"/>
+<text x="403.84062500001494" y="232">1211.6</text>
+<rect x="205" y="239" width="8.532836666659023" height="15" rx="3" fill="#008373"/>
+<text x="220.53283666665902" y="252">53.9</text>
 <text x="22" y="300">Repeated numbers</text>
-<rect x="205" y="277" width="17.036892857140373" height="15" rx="3" fill="#526993"/>
-<text x="229.03689285714037" y="290">104.6</text>
-<rect x="205" y="297" width="4.836181285708079" height="15" rx="3" fill="#008373"/>
-<text x="216.83618128570808" y="310">29.7</text>
+<rect x="205" y="277" width="16.94331333333176" height="15" rx="3" fill="#526993"/>
+<text x="228.94331333333176" y="290">107.0</text>
+<rect x="205" y="297" width="4.768469583331893" height="15" rx="3" fill="#008373"/>
+<text x="216.7684695833319" y="310">30.1</text>
 <text x="22" y="358">Node references</text>
-<rect x="205" y="335" width="534.8273628571302" height="15" rx="3" fill="#526993"/>
-<text x="746.8273628571302" y="348">3284.0</text>
-<rect x="205" y="355" width="30.775494285719873" height="15" rx="3" fill="#008373"/>
-<text x="242.77549428571987" y="368">189.0</text>
+<rect x="205" y="335" width="525.0179750000017" height="15" rx="3" fill="#526993"/>
+<text x="737.0179750000017" y="348">3315.9</text>
+<rect x="205" y="355" width="30.318616666621296" height="15" rx="3" fill="#008373"/>
+<text x="242.3186166666213" y="368">191.5</text>
 <text x="22" y="416">With expansion</text>
-<rect x="205" y="393" width="562.985851428605" height="15" rx="3" fill="#526993"/>
-<text x="774.985851428605" y="406">3456.9</text>
-<rect x="205" y="413" width="19.481785714280193" height="15" rx="3" fill="#008373"/>
-<text x="231.4817857142802" y="426">119.6</text>
+<rect x="205" y="393" width="554.263408333347" height="15" rx="3" fill="#526993"/>
+<text x="766.263408333347" y="406">3500.6</text>
+<rect x="205" y="413" width="19.23533611112967" height="15" rx="3" fill="#008373"/>
+<text x="231.23533611112967" y="426">121.5</text>
 </g></svg>
