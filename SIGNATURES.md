@@ -66,3 +66,76 @@ repeated context processing inside the document and proof conversions.
 B and C differ by 11.3% on two-proof verification in the forward run and
 less than 0.1% in reverse. Treat these differences as run variation. Repeat
 paired measurements before attributing a gain to a code change.
+
+## Requesting an RDF dataset directly
+
+Commit `ce418f0` sets `format: null` on the options passed to `toRDF`
+instead of deleting the format property after copying the options. The
+canonicalizer still receives the original output format. The change applies
+to both document and proof and introduces no new cache.
+
+### Isolated createVerifyData timing
+
+Five fresh Node 26.15.0 processes on Apple M3 compared the two
+LinkedDataSignature base classes within each process. Both used processor
+`b40a39e`, the same loader, signed fixtures and warm processor cache. Each
+call constructs a new base instance to avoid a document hash hit. The two
+jobs alternate order across batches of 100 operations, with five warm-ups
+and 15 measured batches per credential. The last result of every batch
+must equal the Ed25519 suite's 64 verification bytes.
+
+| Run | Release µs | Candidate µs | Time reduction |
+| --- | ---: | ---: | ---: |
+| 1 | 297.93 | 288.82 | 3.1% |
+| 2 | 301.07 | 288.77 | 4.1% |
+| 3 | 303.61 | 291.25 | 4.1% |
+| 4 | 322.41 | 305.50 | 5.2% |
+| 5 | 316.28 | 291.17 | 7.9% |
+
+Each time sums seven per-credential medians. The median paired reduction
+was **4.1%**. The same comparison with unchanged code at `4bbef46`
+had a median slowdown of 0.6%. See the [paired samples](results/verify-data-paired.json)
+and [identical-code control](results/verify-data-control.json).
+
+The full [forward](results/format-ABCD.json) and [reverse](results/format-DCBA.json)
+runs passed output and verification checks. On the optimized processor,
+single-proof verification took 1.4% longer in forward order and 4.8%
+less time in reverse. These measurements do not establish an end-to-end
+speedup. A separate trial adding Node one-shot SHA-256 gave a similar
+median reduction to the format change alone, so it was left out.
+
+### Warm context trace
+
+The trace replays the two canonicalizations separately, checks each
+SHA-256 digest against its half of createVerifyData, and counts calls.
+The [release](results/signature-trace.json) and
+[candidate](results/signature-trace-format.json) produced the same counts.
+
+| Seven inputs | Resolver calls | Processed cache hits | Term definition calls | Canonicalizations | Quads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Documents | 21 | 34/34 | 0 | 7 | 68 |
+| Proofs | 21 | 27/34 | 56 | 7 | 28 |
+
+No remote resolution occurred. Each proof rebuilt the eight entries of
+the property-scoped context for proofPurpose, including @protected.
+The document did not rebuild them. Sharing the top-level context between
+the two conversions would therefore miss this cost. Investigate how the
+processor identifies the parent of that property scope on repeated calls.
+
+After removing the counters, the trace measures V8 total allocated bytes
+over five batches of 200 calls with forced collection before each batch,
+after 80 warm-ups. The sum of median createVerifyData allocations fell
+from about 821 kB to 790 kB in one comparison. These are allocation
+estimates, not measurements of peak memory or retained heap.
+
+### Reproduce the experiment
+
+Use the same checkouts as above, with the signature fork at `ce418f0`.
+Repeat the paired command in five fresh processes. For the control,
+substitute a checkout of `4bbef46` as the last argument.
+
+```sh
+node signatures.js --paired ../jsonld.js_save ../jsonld-signatures
+node --expose-gc signatures.js --trace ../jsonld.js_save
+node --expose-gc signatures.js --trace ../jsonld.js_save ../jsonld-signatures
+```

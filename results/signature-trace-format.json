@@ -1,0 +1,247 @@
+[
+  {
+    "name": "University degree",
+    "document": {
+      "resolutions": 2,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 8,
+      "bytes": 59894.24
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 51790.6
+    },
+    "verifyDataBytes": 113562.48
+  },
+  {
+    "name": "Alumni (VC 2.0)",
+    "document": {
+      "resolutions": 2,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 7,
+      "bytes": 44502.88
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 53086.08
+    },
+    "verifyDataBytes": 99781.72
+  },
+  {
+    "name": "Status list",
+    "document": {
+      "resolutions": 3,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 8,
+      "bytes": 45071
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 4,
+      "hits": 3,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 52236.44
+    },
+    "verifyDataBytes": 102083.68
+  },
+  {
+    "name": "Open Badge",
+    "document": {
+      "resolutions": 5,
+      "reads": 7,
+      "hits": 7,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 14,
+      "bytes": 82118.88
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 59554.52
+    },
+    "verifyDataBytes": 142221.2
+  },
+  {
+    "name": "Citizenship",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 9,
+      "bytes": 47520.08
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 53760.64
+    },
+    "verifyDataBytes": 103651.24
+  },
+  {
+    "name": "Permanent resident",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 11,
+      "bytes": 51618.28
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 53381.68
+    },
+    "verifyDataBytes": 109635.72
+  },
+  {
+    "name": "European learning",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 11,
+      "bytes": 63990
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 4,
+      "definitions": 8,
+      "terms": [
+        "@protected",
+        "id",
+        "type",
+        "assertionMethod",
+        "authentication",
+        "capabilityInvocation",
+        "capabilityDelegation",
+        "keyAgreement"
+      ],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 53258.32
+    },
+    "verifyDataBytes": 119075.6
+  }
+]

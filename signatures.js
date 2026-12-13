@@ -10,10 +10,11 @@ const {measure} = require('./measure');
 const modes = ['verifyData', 'sign', 'verify', 'verifyTwo'];
 const release = require.resolve('jsonld-signatures');
 
-async function run(processor, signatures) {
+async function run(processor, signatures, modeName) {
   // Bind the ESM suite and CommonJS library before either is imported.
   // Resolve remaining library dependencies from the same installed release.
-  const lib = pathToFileURL(path.dirname(signatures) + path.sep).href;
+  const libs = [signatures, release].map(file =>
+    pathToFileURL(path.dirname(file) + path.sep).href);
   const installed = createRequire(release);
   const dependencies = new Map(Object.keys(
     require('jsonld-signatures/package.json').dependencies
@@ -23,7 +24,8 @@ async function run(processor, signatures) {
       if(id === 'jsonld-signatures') {
         return next(pathToFileURL(signatures).href, context);
       }
-      if(context.parentURL?.startsWith(lib) && dependencies.has(id)) {
+      if(dependencies.has(id) &&
+        libs.some(lib => context.parentURL?.startsWith(lib))) {
         return next(dependencies.get(id), context);
       }
       return next(id, context);
@@ -34,7 +36,13 @@ async function run(processor, signatures) {
     require('@digitalbazaar/ed25519-signature-2020');
   const {generate} = require('@digitalbazaar/ed25519-multikey');
   const {credentials, docs, documentLoader} = require('./credentials');
+  const paired = modeName === '--paired';
+  const bases = paired && [jsigs, require(release)].map(
+    api => api.suites.LinkedDataSignature);
   hooks.deregister();
+  if(paired) {
+    assert.notEqual(...bases);
+  }
   assert.equal(Object.getPrototypeOf(Suite), jsigs.suites.LinkedDataSignature);
   const jsonld = require(processor);
   const key = await generate({seed: new Uint8Array(32).fill(42)});
@@ -63,6 +71,24 @@ async function run(processor, signatures) {
     };
     const data = await jobs.verifyData();
     assert.equal(data.length, 64);
+    if(paired) {
+      const jobs = bases.map(Base => () =>
+        new Base({type: proof.type}).createVerifyData({
+          document, proof, documentLoader: loader
+        }));
+      rows.push(await measure({
+        name, jobs, iterations: 100, batches: 15,
+        check: value => assert.deepEqual(value, data)
+      }));
+      continue;
+    }
+    if(modeName === '--trace') {
+      rows.push(await require('./signature-trace')({
+        processor, Suite, name, document, proof, loader, data,
+        verifyData: jobs.verifyData
+      }));
+      continue;
+    }
     assert.equal((await verify({...signed, id: signed.id + '-changed'}))
       .verified, false);
     const check = (mode, result) => {
@@ -138,7 +164,12 @@ function matrix(processorDir, signaturesDir, order = 'ABCD') {
 }
 
 const args = process.argv.slice(2);
-if(args[0] === '--worker') {
+if(['--trace', '--paired'].includes(args[0])) {
+  const processor = require.resolve(path.resolve(args[1]));
+  const signatures = args[2] ? require.resolve(path.resolve(args[2])) : release;
+  run(processor, signatures, args[0])
+    .then(rows => console.log(JSON.stringify(rows, null, 2)));
+} else if(args[0] === '--worker') {
   run(...args.slice(1)).then(rows => console.log(JSON.stringify(rows)));
 } else {
   matrix(...args);
