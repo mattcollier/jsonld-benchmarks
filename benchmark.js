@@ -13,7 +13,7 @@ const {measure, rdf, print} = require('./measure');
 const {scoped} = require('./scoped-contexts');
 const docs = require('./fixtures/credentials.json');
 
-const {expand} = require('./expansion');
+const {expand, measureContexts} = require('./expansion');
 const {multivalue} = require('./multivalue');
 const path = require('node:path');
 const checkout = process.argv[3];
@@ -112,7 +112,8 @@ async function main(mode = 'all') {
   const tasks = {
     scoped: () => scoped(processors), rdf: convert, verify,
     expand: () => expand(packages),
-    multivalue: () => multivalue(processors)
+    multivalue: () => multivalue(processors),
+    contexts: () => measureContexts(packages)
   };
   assert.ok(['all', 'report', ...Object.keys(tasks)].includes(mode));
   const results = {};

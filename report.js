@@ -68,7 +68,7 @@ function localRevision(cwd) {
 }
 
 module.exports = (results, checkout) => {
-  const {rdf, verify, scoped, expand, multivalue} = results;
+  const {rdf, verify, scoped, expand, multivalue, contexts} = results;
   const arrays = expand.filter(row => row.name.startsWith('Array / '));
   const documents = expand.filter(row => !row.name.startsWith('Array / '));
   const names = new Set(verify.map(row => row.name));
@@ -106,6 +106,10 @@ module.exports = (results, checkout) => {
     '### Scoped contexts',
     '![Scoped context conversion times](results/scoped.svg)',
     table(scoped),
+    '### Cold context processing',
+    'These cases vary the number and form of term definitions while expanding one property. The chart shows 500 definitions. Each call starts with a fresh resolver and cache.',
+    '![Time to process 500 term definitions](results/contexts.svg)',
+    table(contexts),
     '### JSON-LD expansion',
     'The first six cases use warm contexts. Each cold case creates a new resolver and cache for every call.',
     '![Expansion time by document and context shape](results/expand.svg)',
@@ -126,6 +130,8 @@ module.exports = (results, checkout) => {
   fs.writeFileSync('results/verify.svg', chart('Signature verification', verify));
   fs.writeFileSync('results/scoped.svg',
     chart('Scoped contexts · JSON-LD to RDF', scoped, 'graph'));
+  fs.writeFileSync('results/contexts.svg', chart('Cold contexts · 500 terms',
+    contexts.filter(row => row.name.endsWith(' / 500')), 'document'));
   fs.writeFileSync('results/expand.svg',
     chart('JSON-LD expansion', documents, 'document'));
   fs.writeFileSync('results/arrays.svg',

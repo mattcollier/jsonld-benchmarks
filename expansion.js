@@ -53,11 +53,42 @@ async function run(builds, name, doc, cold, iterations = cold ? 40 : 10) {
   });
 }
 
-exports.expand = async function(packages) {
-  const builds = packages.map(pkg => ({
+function loadBuilds(packages) {
+  return packages.map(pkg => ({
     jsonld: require(pkg),
     ContextResolver: require(pkg + '/lib/ContextResolver')
   }));
+}
+
+exports.measureContexts = async function(packages) {
+  const builds = loadBuilds(packages);
+  const rows = [];
+  for(const kind of ['Compact IRI', 'Full IRI', 'Scoped', 'Protected']) {
+    for(const size of [50, 250, 500]) {
+      const context = {ex: 'https://ex.org/'};
+      for(let i = 0; i < size; ++i) {
+        const term = 't' + i;
+        const id = context.ex + term;
+        if(kind === 'Compact IRI') {
+          context['ex:' + term] = {'@id': id, '@type': '@id'};
+        } else if(kind === 'Full IRI') {
+          context[id] = {'@id': 'ex:' + term, '@type': '@id'};
+        } else if(kind === 'Scoped') {
+          context[term] = {'@id': id, '@context': {prop: 'urn:p'}};
+        } else {
+          context[term] = {'@id': id, '@protected': true};
+        }
+      }
+      const doc = {'@context': context, 'ex:t0': 'urn:value'};
+      const calls = size === 50 ? 8 : size === 250 ? 2 : 1;
+      rows.push(await run(builds, kind + ' / ' + size, doc, true, calls));
+    }
+  }
+  return rows;
+};
+
+exports.expand = async function(packages) {
+  const builds = loadBuilds(packages);
   const rows = [];
   for(const [kind, width, count] of [
     ['Flat', 10, 100], ['Wide', 100, 10], ['Full IRIs', 10, 100],

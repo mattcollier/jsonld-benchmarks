@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "benchmark": "node benchmark.js",
+    "benchmark:contexts": "node benchmark.js contexts",
     "benchmark:expand": "node expansion.js",
     "benchmark:scoped": "node scoped-contexts.js",
     "benchmark:multivalue": "node benchmark.js multivalue",

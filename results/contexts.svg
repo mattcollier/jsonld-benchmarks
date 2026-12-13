@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img">
+<title>Cold contexts · 500 terms in microseconds per document, lower is better</title>
+<rect width="100%" height="100%" fill="#f6f8fc" rx="14"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#152944">
+<text x="22" y="34" font-weight="bold" font-size="21">Cold contexts · 500 terms</text>
+<text x="22" y="59">µs per document · lower is better</text>
+<rect x="543" y="28" width="18" height="12" fill="#526993"/>
+<text x="569" y="40">Reference</text>
+<rect x="693" y="28" width="18" height="12" fill="#008373"/>
+<text x="719" y="40">Candidate</text>
+<path d="M205 93v232" stroke="#d4dce7"/>
+<text x="205" y="85" text-anchor="middle">0</text>
+<path d="M319 93v232" stroke="#d4dce7"/>
+<text x="319" y="85" text-anchor="middle">8040</text>
+<path d="M433 93v232" stroke="#d4dce7"/>
+<text x="433" y="85" text-anchor="middle">16080</text>
+<path d="M547 93v232" stroke="#d4dce7"/>
+<text x="547" y="85" text-anchor="middle">24120</text>
+<path d="M661 93v232" stroke="#d4dce7"/>
+<text x="661" y="85" text-anchor="middle">32160</text>
+<path d="M775 93v232" stroke="#d4dce7"/>
+<text x="775" y="85" text-anchor="middle">40200</text>
+<text x="22" y="126">Compact IRI / 500</text>
+<rect x="205" y="103" width="55.64117388058588" height="15" rx="3" fill="#526993"/>
+<text x="267.6411738805859" y="116">3924.2</text>
+<rect x="205" y="123" width="5.298263432833579" height="15" rx="3" fill="#008373"/>
+<text x="217.29826343283358" y="136">373.7</text>
+<text x="22" y="184">Full IRI / 500</text>
+<rect x="205" y="161" width="55.05686716418114" height="15" rx="3" fill="#526993"/>
+<text x="267.05686716418114" y="174">3883.0</text>
+<rect x="205" y="181" width="5.49085820895192" height="15" rx="3" fill="#008373"/>
+<text x="217.49085820895192" y="194">387.2</text>
+<text x="22" y="242">Scoped / 500</text>
+<rect x="205" y="219" width="568.9111723880512" height="15" rx="3" fill="#526993"/>
+<text x="780.9111723880512" y="232">40123.2</text>
+<rect x="205" y="239" width="43.216733582113505" height="15" rx="3" fill="#008373"/>
+<text x="255.2167335821135" y="252">3047.9</text>
+<text x="22" y="300">Protected / 500</text>
+<rect x="205" y="277" width="4.772459701475043" height="15" rx="3" fill="#526993"/>
+<text x="216.77245970147504" y="290">336.6</text>
+<rect x="205" y="297" width="4.371885820881886" height="15" rx="3" fill="#008373"/>
+<text x="216.3718858208819" y="310">308.3</text>
+</g></svg>
