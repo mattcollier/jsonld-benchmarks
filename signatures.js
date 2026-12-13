@@ -42,6 +42,14 @@ async function run(processor, signatures, modeName, baseline) {
   const paired = modeName === '--paired';
   const bases = paired && [jsigs, require(release)].map(
     api => api.suites.LinkedDataSignature);
+  if(modeName === '--keys') {
+    try {
+      return await require('./ed25519-keys')({Suite, jsigs, credentials,
+        docs, documentLoader, reverse: process.env.REVERSE === '1'});
+    } finally {
+      hooks.deregister();
+    }
+  }
   hooks.deregister();
   if(paired) {
     assert.notEqual(...bases);
@@ -206,7 +214,7 @@ function matrix(processorDir, signaturesDir, order = 'ABCD') {
 }
 
 const args = process.argv.slice(2);
-if(['--trace', '--paired', '--profile', '--heap', '--proof-set'].includes(args[0])) {
+if(['--keys', '--trace', '--paired', '--profile', '--heap', '--proof-set'].includes(args[0])) {
   assert.ok(args[1] && (args[0] === '--trace' || args[2]) &&
     (args[0] !== '--proof-set' || args[3]),
   'Expected processor and signatures checkouts, plus baseline for --proof-set');

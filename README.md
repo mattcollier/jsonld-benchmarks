@@ -1,5 +1,7 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
+[Ed25519 key import and export measurements](ED25519.md)
+
 [Final ECDSA verifier reuse measurements and compatibility tests](VERIFIER.md)
 
 See [RDFC signing, verification and key imports](RDFC.md) for the two Data Integrity suites used by OpenCred.
