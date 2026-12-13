@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" font-family="Arial, sans-serif">
+<title>Ed25519Signature2020 verification CPU profile</title>
+<rect x="0" y="0" width="1080" height="620" fill="#f8fafc" rx="16"/>
+<text x="36" y="52" fill="#142f4b" font-size="34" font-weight="700">Where signature verification spends CPU time</text>
+<text x="36" y="88" fill="#496179" font-size="18" font-weight="400">Ed25519Signature2020   ·   25,200 warm verifications   ·   Apple M3   ·   Node v26.15.0   ·   b40a39e</text>
+<text x="36" y="151" fill="#142f4b" font-size="22" font-weight="700">Share of all non-idle samples</text>
+<text x="36" y="198" fill="#142f4b" font-size="18" font-weight="700">Ed25519 verification</text>
+<rect x="246" y="181" width="302.00" height="20" fill="#142f4b" rx="4"/>
+<text x="560" y="198" fill="#142f4b" font-size="18" font-weight="700">50.3%</text>
+<text x="36" y="244" fill="#007565" font-size="18" font-weight="700">jsonld.js</text>
+<rect x="246" y="227" width="122.99" height="20" fill="#007565" rx="4"/>
+<text x="380.9911779988213" y="244" fill="#142f4b" font-size="18" font-weight="700">20.5%</text>
+<text x="36" y="290" fill="#142f4b" font-size="18" font-weight="400">Runtime and GC</text>
+<rect x="246" y="273" width="38.94" height="20" fill="#6486a6" rx="4"/>
+<text x="296.940011714809" y="290" fill="#142f4b" font-size="18" font-weight="700">6.5%</text>
+<text x="36" y="336" fill="#142f4b" font-size="18" font-weight="400">Base58 conversion</text>
+<rect x="246" y="319" width="32.52" height="20" fill="#6486a6" rx="4"/>
+<text x="290.51937306996587" y="336" fill="#142f4b" font-size="18" font-weight="700">5.4%</text>
+<text x="36" y="382" fill="#142f4b" font-size="18" font-weight="400">RDF canonicalization</text>
+<rect x="246" y="365" width="30.95" height="20" fill="#6486a6" rx="4"/>
+<text x="288.9463084743731" y="382" fill="#142f4b" font-size="18" font-weight="700">5.2%</text>
+<text x="36" y="428" fill="#142f4b" font-size="18" font-weight="400">Other libraries</text>
+<rect x="246" y="411" width="30.84" height="20" fill="#6486a6" rx="4"/>
+<text x="288.84227748849474" y="428" fill="#142f4b" font-size="18" font-weight="700">5.1%</text>
+<text x="36" y="474" fill="#142f4b" font-size="18" font-weight="400">Key handling</text>
+<rect x="246" y="457" width="27.03" height="20" fill="#6486a6" rx="4"/>
+<text x="285.0317811683662" y="474" fill="#142f4b" font-size="18" font-weight="700">4.5%</text>
+<text x="36" y="520" fill="#142f4b" font-size="18" font-weight="400">Hashing</text>
+<rect x="246" y="503" width="15.07" height="20" fill="#6486a6" rx="4"/>
+<text x="273.07235150994677" y="520" fill="#142f4b" font-size="18" font-weight="700">2.5%</text>
+<rect x="646" y="119" width="398" height="432" fill="#e0f3ef" rx="16"/>
+<text x="670" y="155" fill="#007565" font-size="23" font-weight="700">Inside jsonld.js</text>
+<text x="670" y="183" fill="#496179" font-size="17" font-weight="400">Share of JSON-LD samples only</text>
+<text x="670" y="222" fill="#142f4b" font-size="18" font-weight="400">Context processing</text>
+<text x="956" y="222" fill="#007565" font-size="18" font-weight="700">55.8%</text>
+<rect x="670" y="232" width="346" height="9" fill="#c5e2dd" rx="4"/>
+<rect x="670" y="232" width="192.91" height="9" fill="#007565" rx="4"/>
+<text x="670" y="276" fill="#142f4b" font-size="18" font-weight="400">Utilities &amp; other</text>
+<text x="956" y="276" fill="#007565" font-size="18" font-weight="700">13.8%</text>
+<rect x="670" y="286" width="346" height="9" fill="#c5e2dd" rx="4"/>
+<rect x="670" y="286" width="47.67" height="9" fill="#007565" rx="4"/>
+<text x="670" y="330" fill="#142f4b" font-size="18" font-weight="400">Expansion</text>
+<text x="956" y="330" fill="#007565" font-size="18" font-weight="700">12.6%</text>
+<rect x="670" y="340" width="346" height="9" fill="#c5e2dd" rx="4"/>
+<rect x="670" y="340" width="43.60" height="9" fill="#007565" rx="4"/>
+<text x="670" y="384" fill="#142f4b" font-size="18" font-weight="400">API &amp; options</text>
+<text x="956" y="384" fill="#007565" font-size="18" font-weight="700">10.4%</text>
+<rect x="670" y="394" width="346" height="9" fill="#c5e2dd" rx="4"/>
+<rect x="670" y="394" width="35.84" height="9" fill="#007565" rx="4"/>
+<text x="670" y="438" fill="#142f4b" font-size="18" font-weight="400">Node map &amp; RDF</text>
+<text x="956" y="438" fill="#007565" font-size="18" font-weight="700">7.5%</text>
+<rect x="670" y="448" width="346" height="9" fill="#c5e2dd" rx="4"/>
+<rect x="670" y="448" width="25.98" height="9" fill="#007565" rx="4"/>
+<text x="670" y="504" fill="#142f4b" font-size="18" font-weight="400">Context processing accounts for</text>
+<text x="670" y="530" fill="#007565" font-size="18" font-weight="700">11.4% of all verification samples.</text>
+<text x="36" y="591" fill="#496179" font-size="17" font-weight="400">V8 CPU profiler   ·   Mean of 3 passes   ·   Local document loader   ·   Signing and warm-up excluded</text>
+</svg>

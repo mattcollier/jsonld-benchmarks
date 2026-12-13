@@ -10,6 +10,7 @@
     "benchmark:multivalue": "node benchmark.js multivalue",
     "benchmark:frozen": "node benchmark.js frozen",
     "benchmark:rdf": "node benchmark.js rdf",
+    "benchmark:profile": "node benchmark.js profile",
     "benchmark:verify": "node benchmark.js verify",
     "report": "node benchmark.js report"
   },

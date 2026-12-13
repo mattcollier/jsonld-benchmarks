@@ -76,7 +76,7 @@ async function convert() {
   return rows;
 }
 
-async function verify() {
+async function verify(measureJob = measure) {
   const key = await generate();
   key.controller = 'did:key:' + key.publicKeyMultibase;
   key.id = key.controller + '#' + key.publicKeyMultibase;
@@ -112,7 +112,7 @@ async function verify() {
       for(const run of jobs) {
         assert.equal((await run(altered)).verified, false, name);
       }
-      rows.push(await measure({
+      rows.push(await measureJob({
         name, iterations: 30, batches: 7,
         jobs: jobs.map(run => async () => {
           const result = await run();
@@ -177,6 +177,12 @@ async function allocations() {
 }
 
 async function main(mode = 'all') {
+  if(mode === 'proof-rdf') {
+    return require('./proof-rdf')({verify, processor: processors[0]});
+  }
+  if(mode === 'profile') {
+    return require('./profile')({verify, candidate: packages[0], checkout});
+  }
   if(mode === 'memory') {
     return allocations();
   }

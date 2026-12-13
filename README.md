@@ -155,6 +155,53 @@ Each call expands one document. Nested pairs produce 2,000 values in order. The 
 Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)
 <!-- end report -->
 
+## Signature verification CPU profile
+
+![CPU profile of Ed25519Signature2020 verification](results/profile.svg)
+
+On `b40a39e`, Node's Ed25519 verification call took **50.3%** of non-idle
+samples (48.5–53.0% across passes). The candidate processor took **20.5%**
+(19.0–21.3%). Context processing accounted for **11.4%** of the full profile.
+Halving processor CPU cost would save about 10% of total CPU time if the
+rest stayed constant.
+
+Each verification converts both the credential and the proof to RDF.
+Replaying those inputs separately, the proof took **54.5%, 53.8% and 53.6%**
+of combined conversion time across three runs. Each share uses the sum of
+seven warm per-credential medians for each input type. The suite starts
+both conversions concurrently, so these isolated times cannot be added to
+predict verification latency.
+
+The next processor experiment is to trace repeated context resolution and
+term definition across those two inputs. Outside the processor, measure
+the cost of converting a resolved verification method to a multikey,
+exporting it and importing it again to construct the verifier. Base58
+also includes decoding the signature itself.
+
+### Reproduce the profile
+
+Run with the candidate checkout at `b40a39e` and the installed reference.
+
+```sh
+npm run benchmark:profile -- ../jsonld.js
+node benchmark.js proof-rdf ../jsonld.js
+```
+
+The first command regenerates [sample counts](results/profile.json) and
+the SVG. Run `node profile-chart.js` to redraw from saved counts.
+The second command prints one isolated comparison.
+
+Each V8 pass uses 100 warm-ups and 1,200 measured verifications per
+credential with a local loader. Signing and altered-input checks run
+outside the profile. We pool samples across seven credentials within each
+pass and average the three passes equally (requested intervals of 83, 101
+and 127 µs). These are sampled CPU shares, not hardware cycle counts.
+Each sample counts once at its leaf, using the closest script caller for
+native frames without a URL. Runtime and GC includes harness and
+unattributed work. The context group combines `context.js`,
+`ContextResolver.js` and `ResolvedContext.js`. Node versions can change
+the native frame names used for attribution.
+
 ## RDF node maps and literals
 
 Build `b40a39e` skips empty subjects for bare references during RDF
