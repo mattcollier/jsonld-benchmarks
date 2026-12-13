@@ -154,6 +154,11 @@ async function allocations() {
 }
 
 async function main(mode = 'all') {
+  if(mode === 'property-scope') {
+    const rows = await require('./property-scope')({verify, processors});
+    console.log(JSON.stringify(rows));
+    return;
+  }
   if(mode === 'proof-rdf') {
     return require('./proof-rdf')({verify, processor: processors[0]});
   }

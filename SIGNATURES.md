@@ -139,3 +139,66 @@ node signatures.js --paired ../jsonld.js_save ../jsonld-signatures
 node --expose-gc signatures.js --trace ../jsonld.js_save
 node --expose-gc signatures.js --trace ../jsonld.js_save ../jsonld-signatures
 ```
+
+## Scalar property scopes inside a type scope
+
+The processor at `7874dfe` reuses processed property scopes for scalar
+values under copies of a type context. The comparison holds jsonld-signatures
+at 11.6.0 and compares with the previous optimized processor `b40a39e`.
+Seven credentials were measured with Node 26.15.0 on Apple M3.
+
+| Workload | Candidate loaded first | Candidate loaded second | Balanced median time reduction |
+| --- | ---: | ---: | ---: |
+| Proof to RDF | 44.86% | 54.38% | 49.89% |
+| Document to RDF | −14.92% | 15.17% | 1.22% |
+| Single-proof verification | 5.66% | 9.18% | 7.65% |
+
+Positive numbers mean less time. Two runs with identical copies of the
+baseline showed a 16.6–18.6% document penalty for the first processor.
+The document result is too sensitive to load order to claim a speedup.
+Both orders improved proof conversion and verification. The five balanced
+verification reductions ranged from 7.15% to 8.00%.
+
+The [warm trace](results/property-trace.json) shows 34/34 proof cache
+hits and zero term definition calls, compared with 27/34 and 56 calls
+[before the change](results/signature-trace.json). Isolated proof
+canonicalization allocated about 286 kB across seven inputs, down from
+391 kB in these two traces. The number of quads stayed the same.
+
+### Method and reproduction
+
+Each process captures both RDF inputs from actual Ed25519Signature2020
+verification, compares datasets and checks valid and altered credentials.
+The harness alternates job order after loading the processors. It uses
+five warm-up batches and eleven measured batches of 180 conversions or
+50 verifications. Each run sums the per-credential medians. The report
+takes the geometric mean of candidate/baseline time ratios for each
+opposite-order pair, then reports the median of the five pairs.
+
+Use two processor checkouts with matching dependencies and run the
+following commands from the benchmark directory, replacing the paths
+with the appropriate checkouts. Repeat each timing command five times
+in a new process. For controls use two separate copies of b40a39e.
+
+```sh
+node benchmark.js property-scope ../candidate ../baseline
+node benchmark.js property-scope ../baseline ../candidate
+node --expose-gc signatures.js --trace ../candidate
+node property-report.js
+```
+
+The last command summarizes the [recorded samples](results/property-scope.json).
+The JSON groups the timing arrays under forward, reverse and control.
+In the raw files candidate always denotes the first processor argument.
+
+### Validation
+
+Three regression tests cover warm reuse, distinct inherited vocabularies
+and warning delivery. Local manifest runs with Mocha and a filesystem
+fixture loader had 1,535 passing and 100 pending on the candidate.
+The same four cases failed on both builds, covering inherited direction
+in expansion and RDF conversion (di13), and native RDF conversion
+(0027 and 0028). HTTP loader tests were excluded because the local test
+server could not listen. The combined processor and signature fork
+(`ce418f0`) also matched upstream verification bytes and both proof
+values across all seven fixtures.
