@@ -1,0 +1,184 @@
+[
+  {
+    "name": "University degree",
+    "document": {
+      "resolutions": 2,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 8,
+      "bytes": 66307.2
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 40914.56
+    },
+    "verifyDataBytes": 103902.2
+  },
+  {
+    "name": "Alumni (VC 2.0)",
+    "document": {
+      "resolutions": 2,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 7,
+      "bytes": 46163.6
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 40065.44
+    },
+    "verifyDataBytes": 87368.8
+  },
+  {
+    "name": "Status list",
+    "document": {
+      "resolutions": 3,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 8,
+      "bytes": 45457.56
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 4,
+      "hits": 4,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 39517.24
+    },
+    "verifyDataBytes": 89089.48
+  },
+  {
+    "name": "Open Badge",
+    "document": {
+      "resolutions": 5,
+      "reads": 7,
+      "hits": 7,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 14,
+      "bytes": 82282.24
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 40316.36
+    },
+    "verifyDataBytes": 123674.96
+  },
+  {
+    "name": "Citizenship",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 9,
+      "bytes": 46867.44
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 39673.72
+    },
+    "verifyDataBytes": 91643.76
+  },
+  {
+    "name": "Permanent resident",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 11,
+      "bytes": 51793.8
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 39830.16
+    },
+    "verifyDataBytes": 95881.56
+  },
+  {
+    "name": "European learning",
+    "document": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 11,
+      "bytes": 64775.24
+    },
+    "proof": {
+      "resolutions": 3,
+      "reads": 5,
+      "hits": 5,
+      "definitions": 0,
+      "terms": [],
+      "remote": 0,
+      "canonicalizations": 1,
+      "quads": 4,
+      "bytes": 39707.8
+    },
+    "verifyDataBytes": 107388.84
+  }
+]

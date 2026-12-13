@@ -202,3 +202,79 @@ in expansion and RDF conversion (di13), and native RDF conversion
 server could not listen. The combined processor and signature fork
 (`ce418f0`) also matched upstream verification bytes and both proof
 values across all seven fixtures.
+
+## Combined verification profile
+
+With jsonld.js `7874dfe` and jsonld-signatures `ce418f0`, native Ed25519
+verification accounted for 56.3% of non-idle CPU samples. The library's
+own JavaScript accounted for 2.8%. The table attributes a sample once to
+the function doing the work, so CPU spent in dependencies is listed separately.
+
+| Component | CPU share |
+| --- | ---: |
+| Native Ed25519 verification | 56.3% |
+| JSON-LD processor | 14.4% |
+| Base58 conversion | 6.1% |
+| RDF canonicalization | 5.8% |
+| Runtime, harness and GC | 5.0% |
+| Key handling | 4.7% |
+| Native hashing | 2.8% |
+| jsonld-signatures | 2.8% |
+| Other libraries | 2.1% |
+
+[CPU samples and allocation counters](results/combined-profile.json)
+cover seven warm credentials on Node 26.15.0 and Apple M3. Each CPU pass
+uses 100 warm-ups and 1,200 measured single-proof verifications per input,
+with requested sampling intervals of 83, 101 and 127 µs. We pool counts
+within each pass and average the three shares equally. The combined run
+selects both checkouts via Node resolution hooks. The earlier CPU profile
+swapped only toRDF, so differences between profiles cannot isolate the
+effect of a single commit.
+
+### Allocation costs
+
+V8 allocated about 136 kB per verification on average, ranging from
+124 to 160 kB across credentials. [Isolated createVerifyData](results/combined-trace.json)
+averaged 100 kB, roughly 74% of the full-operation estimate. These use
+separate measurements of total allocated bytes, with five batches of
+200 operations per input, forced GC before each batch and the median
+per input. These numbers describe allocation traffic. They cannot be
+used to size a Cloud Run instance or infer peak resident memory.
+
+A separate [heap sample](results/combined-heap.json) used a 16 KiB
+sampling interval over 1,400 verifications, including reclaimed objects.
+The largest named JavaScript sites were expand, process in context.js,
+and _expandObject. Sites are grouped by their own sampled bytes. Native
+frames without source locations remain separate.
+
+### Testing the single-proof case
+
+A [benchmark-only patch](experiments/single-match.patch) tried avoiding
+the suite match queue when exactly one proof, purpose and suite are
+present. All other cases follow the normal path. The isolated measurement
+includes options construction and substitutes successful stub methods
+for the suite and purpose. Full verification uses the real Ed25519 suite
+and assertion purpose for both jobs. Only the outer ProofSet implementation
+differs. Each process alternated job order, with five warm-up and eleven
+measured batches of 500 stub or 40 full calls per credential.
+
+Across [three paired runs and three identical-code controls](results/single-match.json),
+the median reduction in single-proof stub time was 15.65%. Full
+verification ranged from 0.60% slower to 0.39% faster. The control ranged
+from 0.41% slower to 0.32% faster. There is no convincing end-to-end
+gain, so the library retains its original implementation.
+
+### Reproduce the combined measurements
+
+Use clean checkouts of the revisions above. The summary reads the saved
+CPU and trace files. Run the final command with a separate copy of
+ce418f0 containing the experimental patch, or an unmodified copy for
+the control.
+
+```sh
+node --expose-gc signatures.js --profile ../jsonld.js_save ../jsonld-signatures > results/combined-profile.json
+node --expose-gc signatures.js --heap ../jsonld.js_save ../jsonld-signatures > results/combined-heap.json
+node --expose-gc signatures.js --trace ../jsonld.js_save ../jsonld-signatures > results/combined-trace.json
+node signature-summary.js
+node signatures.js --proof-set ../jsonld.js_save ../experiment ../jsonld-signatures
+```

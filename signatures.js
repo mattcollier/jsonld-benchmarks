@@ -10,10 +10,10 @@ const {measure} = require('./measure');
 const modes = ['verifyData', 'sign', 'verify', 'verifyTwo'];
 const release = require.resolve('jsonld-signatures');
 
-async function run(processor, signatures, modeName) {
+async function run(processor, signatures, modeName, baseline) {
   // Bind the ESM suite and CommonJS library before either is imported.
   // Resolve remaining library dependencies from the same installed release.
-  const libs = [signatures, release].map(file =>
+  const libs = [signatures, baseline || release].map(file =>
     pathToFileURL(path.dirname(file) + path.sep).href);
   const installed = createRequire(release);
   const dependencies = new Map(Object.keys(
@@ -36,6 +36,9 @@ async function run(processor, signatures, modeName) {
     require('@digitalbazaar/ed25519-signature-2020');
   const {generate} = require('@digitalbazaar/ed25519-multikey');
   const {credentials, docs, documentLoader} = require('./credentials');
+  const profiling = ['--profile', '--heap'].includes(modeName);
+  const compare = modeName === '--proof-set';
+  const reference = compare && require(baseline);
   const paired = modeName === '--paired';
   const bases = paired && [jsigs, require(release)].map(
     api => api.suites.LinkedDataSignature);
@@ -120,6 +123,42 @@ async function run(processor, signatures, modeName) {
     } finally {
       jsonld.toRDF = original;
     }
+    if(compare) {
+      assert.notEqual(reference, jsigs);
+      const tests = {};
+      for(const [label, input] of [['one', signed], ['two', two]]) {
+        for(const stub of [true, false]) {
+          const jobs = [jsigs, reference].map(api => () => {
+            const opts = options();
+            if(stub) {
+              opts.suite = {
+                async matchProof() { return true; },
+                async verifyProof() { return {verified: true}; }
+              };
+              opts.purpose = {
+                async match() { return true; },
+                async validate() { return {valid: true}; }
+              };
+            }
+            return api.verify(input, opts);
+          });
+          const mode = label === 'one' ? 'verify' : 'verifyTwo';
+          for(const job of jobs) {
+            check(mode, await job());
+          }
+          tests[label + (stub ? 'Dispatch' : 'Full')] = await measure({
+            name, jobs, iterations: stub ? 500 : 40, batches: 11,
+            check: result => check(mode, result)
+          });
+        }
+      }
+      rows.push({name, tests});
+      continue;
+    }
+    if(profiling) {
+      rows.push({name, run: jobs.verify});
+      continue;
+    }
     const timings = {};
     for(const mode of modes) {
       const {candidate, samples} = await measure({
@@ -130,6 +169,9 @@ async function run(processor, signatures, modeName) {
     }
     rows.push({name, conversions, timings, data: Buffer.from(data).toString('hex'),
       proofs: two.proof.map(p => p.proofValue)});
+  }
+  if(profiling) {
+    return require('./signature-profile')({processor, signatures, rows, modeName});
   }
   return rows;
 }
@@ -164,10 +206,14 @@ function matrix(processorDir, signaturesDir, order = 'ABCD') {
 }
 
 const args = process.argv.slice(2);
-if(['--trace', '--paired'].includes(args[0])) {
+if(['--trace', '--paired', '--profile', '--heap', '--proof-set'].includes(args[0])) {
+  assert.ok(args[1] && (args[0] === '--trace' || args[2]) &&
+    (args[0] !== '--proof-set' || args[3]),
+  'Expected processor and signatures checkouts, plus baseline for --proof-set');
   const processor = require.resolve(path.resolve(args[1]));
   const signatures = args[2] ? require.resolve(path.resolve(args[2])) : release;
-  run(processor, signatures, args[0])
+  const baseline = args[3] && require.resolve(path.resolve(args[3]));
+  run(processor, signatures, args[0], baseline)
     .then(rows => console.log(JSON.stringify(rows, null, 2)));
 } else if(args[0] === '--worker') {
   run(...args.slice(1)).then(rows => console.log(JSON.stringify(rows)));

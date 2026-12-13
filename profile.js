@@ -13,7 +13,7 @@ const iterations = 1200;
 const warmup = 100;
 const intervals = [83, 101, 127];
 
-function summarize({nodes, samples}, root) {
+function summarize({nodes, samples}, root, signatures) {
   const parent = new Map();
   for(const node of nodes) {
     for(const child of node.children || []) {
@@ -41,6 +41,8 @@ function summarize({nodes, samples}, root) {
     let group = 'Runtime and GC';
     if(leaf === '(idle)') {
       group = 'Idle';
+    } else if(signatures && url.startsWith(signatures)) {
+      group = 'Signatures/' + url.slice(signatures.length);
     } else if(url.startsWith(root)) {
       const file = url.slice(root.length);
       group = 'JSON-LD/' + file;
@@ -109,3 +111,5 @@ module.exports = async ({verify, candidate, checkout}) => {
   fs.writeFileSync('results/profile.json', JSON.stringify(data, null, 2) + '\n');
   require('./profile-chart')(data);
 };
+
+module.exports.summarize = summarize;

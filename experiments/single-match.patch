@@ -1,0 +1,30 @@
+--- a/lib/ProofSet.js
++++ b/lib/ProofSet.js
+@@ -243,11 +243,22 @@
+   const purposes = Array.isArray(purpose) ? purpose : [purpose];
+   const purposeToProofs = new Map();
+   const proofToSuite = new Map();
+-  const suiteMatchQueue = new Map();
+-  await Promise.all(purposes.map(purpose => _matchProofSet({
+-    purposeToProofs, proofToSuite, purpose, proofSet, suites,
+-    suiteMatchQueue, document, documentLoader
+-  })));
++  if(purposes.length === 1 && proofSet.length === 1 && suites.length === 1) {
++    const [p] = purposes;
++    const [proof] = proofSet;
++    const [suite] = suites;
++    if(await p.match(proof, {document, documentLoader}) &&
++      await suite.matchProof({proof, document, documentLoader})) {
++      proofToSuite.set(proof, suite);
++      purposeToProofs.set(p, [proof]);
++    }
++  } else {
++    const suiteMatchQueue = new Map();
++    await Promise.all(purposes.map(purpose => _matchProofSet({
++      purposeToProofs, proofToSuite, purpose, proofSet, suites,
++      suiteMatchQueue, document, documentLoader
++    })));
++  }
+
+   // every purpose must have at least one matching proof or verify will fail
+   if(purposeToProofs.size < purposes.length) {
