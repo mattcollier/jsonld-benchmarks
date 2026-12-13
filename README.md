@@ -1,5 +1,7 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
+[Final ECDSA verifier reuse measurements and compatibility tests](VERIFIER.md)
+
 See [RDFC signing, verification and key imports](RDFC.md) for the two Data Integrity suites used by OpenCred.
 
 See the [jsonld-signatures baseline](SIGNATURES.md) for signing, verification data and multi-proof measurements.

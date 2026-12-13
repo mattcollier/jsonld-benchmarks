@@ -26,7 +26,9 @@ async function benchmark(curve, optimized, reverse, experiment, variant) {
   const load = createRequire(entry);
   const jsonld = load('jsonld');
   assert.equal(load('jsonld/package.json').version, '9.0.0');
-  assert.notEqual(jsonld, optimized);
+  if(optimized) {
+    assert.notEqual(jsonld, optimized);
+  }
   const keys = load(ed ? '@digitalbazaar/ed25519-multikey' :
     '@digitalbazaar/ecdsa-multikey');
   const key = await keys.generate(ed ? {} : {curve});
@@ -57,12 +59,17 @@ async function benchmark(curve, optimized, reverse, experiment, variant) {
     const suite = ed ? cryptosuite : require(path.join(experiment,
       'ecdsa-rdfc-2019-cryptosuite/lib/index.js')).cryptosuite;
     alternative = {...options(), suite: new Proof({cryptosuite: suite})};
+    if(variant === 'release' && !ed) {
+      const baseline = createRequire(path.join(experiment, dir.slice(3),
+        'lib/index.js'));
+      assert.equal(baseline('jsonld'), jsonld);
+    }
   }
   const prepare = () => cryptosuite.createVerifier({verificationMethod: vm});
   const setup = await measure({name: curve, jobs: [prepare], iterations: 40,
     batches: 9, check: result => assert.equal(result.algorithm, signer.algorithm)});
   const original = jsonld.toRDF;
-  const processors = [optimized.toRDF, original];
+  const processors = [optimized?.toRDF, original];
   if(reverse) {
     processors.reverse();
   }
@@ -81,10 +88,11 @@ async function benchmark(curve, optimized, reverse, experiment, variant) {
         }
       };
       if(experiment) {
-        jsonld.toRDF = optimized.toRDF;
+        jsonld.toRDF = optimized ? optimized.toRDF : original;
         const signed = await sign();
         const changed = {...signed, id: signed.id + '-changed'};
-        const inputs = [alternative, verifying];
+        const inputs = variant === 'release' ?
+          [verifying, alternative] : [alternative, verifying];
         const jobs = inputs.map(opts => () => jsigs.verify(signed, opts));
         const {subtle} = require('node:crypto').webcrypto;
         const imports = [];
@@ -180,8 +188,9 @@ async function main(dir, order = 'forward', experiment, variant) {
   assert.ok(['forward', 'reverse'].includes(order));
   const report = {order, experiment: variant, reuse: Boolean(experiment),
     node: process.version, cpu: require('node:os').cpus()[0].model,
-    processor: revision(dir), proof: revision('../data-integrity'), suites: []};
-  const optimized = require(path.resolve(dir));
+    processor: dir === 'installed' ? '9.0.0' : revision(dir), proof: revision('../data-integrity'), suites: []};
+  const optimized = dir === 'installed' ? null : require(path.resolve(dir));
+  assert.ok(optimized || variant === 'release');
   for(const curve of ['P-256', 'P-384', 'Ed25519']) {
     const suite = await benchmark(curve, optimized, order === 'reverse',
       experiment, variant);
