@@ -1,5 +1,7 @@
 # JSON-LD expansion, RDF conversion and signature benchmarks
 
+See the [jsonld-signatures baseline](SIGNATURES.md) for signing, verification data and multi-proof measurements.
+
 This suite compares two jsonld.js builds across 59 workloads. It measures
 property expansion, scoped contexts, credential conversion and
 Ed25519Signature2020 verification. Each workload checks correctness as it runs.

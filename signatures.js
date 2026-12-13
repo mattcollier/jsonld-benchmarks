@@ -1,0 +1,145 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {createRequire, registerHooks} = require('node:module');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {measure} = require('./measure');
+
+const modes = ['verifyData', 'sign', 'verify', 'verifyTwo'];
+const release = require.resolve('jsonld-signatures');
+
+async function run(processor, signatures) {
+  // Bind the ESM suite and CommonJS library before either is imported.
+  // Resolve remaining library dependencies from the same installed release.
+  const lib = pathToFileURL(path.dirname(signatures) + path.sep).href;
+  const installed = createRequire(release);
+  const dependencies = new Map(Object.keys(
+    require('jsonld-signatures/package.json').dependencies
+  ).map(id => [id, id === 'jsonld' ? processor : installed.resolve(id)]));
+  const hooks = registerHooks({
+    resolve(id, context, next) {
+      if(id === 'jsonld-signatures') {
+        return next(pathToFileURL(signatures).href, context);
+      }
+      if(context.parentURL?.startsWith(lib) && dependencies.has(id)) {
+        return next(dependencies.get(id), context);
+      }
+      return next(id, context);
+    }
+  });
+  const jsigs = require(signatures);
+  const {Ed25519Signature2020: Suite} =
+    require('@digitalbazaar/ed25519-signature-2020');
+  const {generate} = require('@digitalbazaar/ed25519-multikey');
+  const {credentials, docs, documentLoader} = require('./credentials');
+  hooks.deregister();
+  assert.equal(Object.getPrototypeOf(Suite), jsigs.suites.LinkedDataSignature);
+  const jsonld = require(processor);
+  const key = await generate({seed: new Uint8Array(32).fill(42)});
+  key.controller = 'did:key:' + key.publicKeyMultibase;
+  key.id = key.controller + '#' + key.publicKeyMultibase;
+  const signer = key.signer();
+  const options = (signer, date) => ({
+    suite: new Suite({signer, date}), documentLoader,
+    purpose: new jsigs.purposes.AssertionProofPurpose()
+  });
+  const loader = jsigs.extendContextLoader(documentLoader);
+  const rows = [];
+  for(const [id, name] of Object.entries(credentials)) {
+    const sign = () => jsigs.sign({...docs[id]},
+      options(signer, '2025-01-01T00:00:00Z'));
+    const signed = await sign();
+    const {proof, ...document} = signed;
+    const two = await jsigs.sign(structuredClone(signed),
+      options(signer, '2025-01-01T00:00:01Z'));
+    const verify = input => jsigs.verify(input, options());
+    const jobs = {
+      verifyData: () => new Suite().createVerifyData({
+        document, proof, documentLoader: loader
+      }),
+      sign, verify: () => verify(signed), verifyTwo: () => verify(two)
+    };
+    const data = await jobs.verifyData();
+    assert.equal(data.length, 64);
+    assert.equal((await verify({...signed, id: signed.id + '-changed'}))
+      .verified, false);
+    const check = (mode, result) => {
+      if(mode === 'verifyData') {
+        assert.deepEqual(result, data);
+      } else if(mode === 'sign') {
+        assert.deepEqual(result, signed);
+      } else {
+        if(!result.verified) {
+          throw result.error;
+        }
+        assert.equal(result.results.length, mode === 'verifyTwo' ? 2 : 1);
+        assert.ok(result.results.every(r => r.verified));
+      }
+    };
+    // Count actual conversions separately so timing includes no wrappers.
+    const original = jsonld.toRDF;
+    const conversions = {};
+    try {
+      for(const mode of modes) {
+        conversions[mode] = 0;
+        jsonld.toRDF = (...args) => {
+          ++conversions[mode];
+          return original(...args);
+        };
+        check(mode, await jobs[mode]());
+        assert.ok(conversions[mode] > 0, 'Processor was bypassed');
+      }
+    } finally {
+      jsonld.toRDF = original;
+    }
+    const timings = {};
+    for(const mode of modes) {
+      const {candidate, samples} = await measure({
+        name, jobs: [jobs[mode]], iterations: 30, batches: 7,
+        check: result => check(mode, result)
+      });
+      timings[mode] = {us: candidate, samples: samples[0]};
+    }
+    rows.push({name, conversions, timings, data: Buffer.from(data).toString('hex'),
+      proofs: two.proof.map(p => p.proofValue)});
+  }
+  return rows;
+}
+
+function matrix(processorDir, signaturesDir, order = 'ABCD') {
+  assert.ok(processorDir && signaturesDir && ['ABCD', 'DCBA'].includes(order),
+    'Usage: node signatures.js <jsonld-dir> <signatures-dir> [ABCD|DCBA]');
+  const optimized = require.resolve(path.resolve(processorDir));
+  const candidate = require.resolve(path.resolve(signaturesDir));
+  const upstream = require.resolve('jsonld-reference');
+  assert.notEqual(optimized, upstream);
+  assert.notEqual(candidate, release);
+  const configs = {
+    A: [upstream, release], B: [optimized, release],
+    C: [optimized, candidate], D: [upstream, candidate]
+  };
+  const results = {};
+  const outputs = rows => rows.map(({name, data, proofs}) =>
+    ({name, data, proofs}));
+  for(const label of order) {
+    const args = configs[label];
+    console.error('Running', label, ...args);
+    const rows = JSON.parse(execFileSync(process.execPath,
+      [__filename, '--worker', ...args], {encoding: 'utf8'}));
+    results[label] = rows;
+    assert.deepEqual(outputs(rows), outputs(results[order[0]]));
+    console.error(label, modes.map(mode => mode + ' ' + rows.reduce(
+      (sum, row) => sum + row.timings[mode].us, 0).toFixed(2)).join(', '));
+  }
+  console.log(JSON.stringify({node: process.version, cpu: require('node:os')
+    .cpus()[0].model, iterations: 30, results}, null, 2));
+}
+
+const args = process.argv.slice(2);
+if(args[0] === '--worker') {
+  run(...args.slice(1)).then(rows => console.log(JSON.stringify(rows)));
+} else {
+  matrix(...args);
+}

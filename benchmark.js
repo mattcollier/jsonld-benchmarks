@@ -2,16 +2,13 @@
 
 const assert = require('node:assert/strict');
 const {createRequire} = require('node:module');
-const {contexts} = require('@digitalbazaar/credentials-context');
-const did = require('did-context');
-const {securityLoader} = require('@digitalbazaar/security-document-loader');
+const {credentials, docs, documentLoader, local} = require('./credentials');
 const {Ed25519Signature2020: Suite} =
   require('@digitalbazaar/ed25519-signature-2020');
 const {generate} = require('@digitalbazaar/ed25519-multikey');
 const jsigs = require('jsonld-signatures');
 const {measure, rdf, print} = require('./measure');
 const {scoped} = require('./scoped-contexts');
-const docs = require('./fixtures/credentials.json');
 
 const {expand, measureContexts} = require('./expansion');
 const {multivalue} = require('./multivalue');
@@ -33,26 +30,6 @@ const processors = packages.map(pkg => require(pkg));
 if(!single) {
   assert.notEqual(...processors);
 }
-const credentials = {
-  degree: 'University degree', vc2: 'Alumni (VC 2.0)', status: 'Status list',
-  badge: 'Open Badge', citizen: 'Citizenship', resident: 'Permanent resident',
-  eu: 'European learning'
-};
-const local = new Map([...contexts, ...did.contexts,
-  [docs.badge['@context'][1], require('./fixtures/ob.json')],
-  [docs.vc2['@context'][1], {
-    '@context': {'@vocab': 'https://www.w3.org/ns/credentials/examples#'}
-  }]
-]);
-const fallback = securityLoader().build();
-async function documentLoader(url) {
-  if(!local.has(url)) {
-    return fallback(url);
-  }
-  return {document: local.get(url), documentUrl: url, contextUrl: null,
-    tag: 'static'};
-}
-
 // Only freeze private copies of the local loader fixtures. Inline contexts
 // in the credentials and the standard timing suite stay mutable.
 function freezeJson(value) {

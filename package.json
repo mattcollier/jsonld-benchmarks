@@ -12,6 +12,7 @@
     "benchmark:rdf": "node benchmark.js rdf",
     "benchmark:profile": "node benchmark.js profile",
     "benchmark:verify": "node benchmark.js verify",
+    "benchmark:signatures": "node signatures.js",
     "report": "node benchmark.js report"
   },
   "dependencies": {
