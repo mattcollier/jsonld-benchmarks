@@ -62,3 +62,27 @@ medians. Times and paired percentage reductions are summarized separately
 across four processes per stack, reversing initial order on alternating runs.
 See [raw integration samples](results/base58.jsonl). Browser performance
 and other cryptosuites were not measured.
+
+## Comparison with bs58 6.0.0
+
+The sibling bs58 checkout at `d98ce96` delegates to base-x 5.0.1.
+The [comparison](bs58-compare.mjs) uses the same valid inputs for all
+three implementations. Values below are median conversion times on Node
+26.15.0 and bs58 time divided by prototype time across three runtimes.
+
+| Input | base58-universal 2.0.0 µs | bs58 µs | Grouped µs | Node 22 speedup | Node 24 | Node 26 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Encode 34 bytes | 1.972 | 2.168 | 1.144 | 1.91× | 1.96× | 1.89× |
+| Decode 34 bytes | 1.099 | 1.422 | 0.254 | 5.44× | 6.02× | 5.60× |
+| Encode 64 bytes | 6.704 | 7.432 | 2.358 | 3.05× | 3.10× | 3.15× |
+| Decode 64 bytes | 3.506 | 4.845 | 0.587 | 8.15× | 9.17× | 8.25× |
+
+Run `node bs58-compare.mjs` with the sibling fork's dependencies installed.
+[Raw samples](results/bs58-compare.jsonl) include one process per Node
+version, rotating the three codecs over six warm-up and fifteen measured
+batches of 4,096 calls with 128 inputs per size. All three agree on 14 valid
+upstream fixtures and 10,000 deterministic inputs. Only bs58 is checked
+against its invalid fixtures. Its strict decode, decodeUnsafe and accepted
+input types would need separate handling in a compatible implementation.
+The prototype specializes the alphabet and radix. The timings do not
+establish the speed of a generalized base-x implementation.
