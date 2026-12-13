@@ -79,3 +79,57 @@ then seven batches of ten operations for the processor comparison or nine
 batches of twenty for the reuse experiment. Verifier setup uses nine batches
 of forty calls. Each run averages the six VC 2.0 credential medians.
 Reported times and ratios are separate medians across runs.
+
+## Can the ECDSA suite avoid the second import by itself?
+
+Two experimental changes to the ECDSA suite leave DataIntegrityProof
+unchanged. They use the same six credentials, optimized processor, four
+processes and paired verification setup as the verifier experiment. Each
+curve uses one repeated public key per process. The percentages below
+are medians of the four within-run reductions, each against its own control.
+
+| Approach | P-256 | P-384 | Ed25519 control |
+| --- | ---: | ---: | ---: |
+| [Read the Multikey header](results/rdfc-header.json) | 20.33% | 9.62% | 0.90% |
+| [Remember the last imported curve](results/rdfc-curve.json) | 20.90% | 9.84% | 0.29% |
+| [Reuse a verifier within a proof](results/rdfc-reuse.json) | 21.21% | 10.05% | −0.36% |
+
+**Recommendation.** Prefer per-proof reuse when changing both libraries is
+feasible. It also eliminates the duplicate import on first use and on key
+rotation. It requires no state shared between requests. The existing patch
+is a prototype and its optional verifier argument needs API review.
+
+The [header experiment](experiments/header.patch) uses the installed
+base58-universal dependency to recognize compressed Multikeys. A simulated
+WebCrypto import failure caused zero canonicalizations on the original
+suite and two with the header shortcut. Both rejected verification, but
+the standalone proof-data builder no longer imports the key in that case.
+The changed validation order rules this out as a drop-in replacement.
+
+The [last-curve experiment](experiments/curve.patch) remembers the encoded
+public key and curve of the last eligible import per DataIntegrityProof
+instance. It never caches the verifier. It requires the standard string
+Multikey context and public-only representation. A fresh instance, a
+different key or an ineligible representation still takes the normal path.
+A warm hit still imports the key for signature verification. As a result,
+the measured improvement depends on request ordering. A warm hit also
+defers any new runtime import error until after canonicalization.
+
+Both experiments passed the 20 ECDSA Node tests. Returning fresh public
+key objects with the same identifier for keys A, A, B, A, C, C gave
+2, 1, 2, 2, 2, 1 imports in the last-curve experiment. Two wrong-key
+checks were rejected and all 36 concurrent valid proofs passed using one
+suite instance. The import-order check runs with fresh suite instances.
+The scripts below create temporary copies of the libraries and share
+installed dependencies. Repeat each timing command with forward and
+reverse order twice each to reproduce four runs.
+
+```sh
+header=$(sh experiments/verifier-copy.sh header)
+curve=$(sh experiments/verifier-copy.sh curve)
+node experiments/import-order.js .. "$header" "$curve"
+node experiments/curve-check.js "$curve"
+node rdfc.js ../jsonld.js_save forward "$header" header
+node rdfc.js ../jsonld.js_save forward "$curve" curve
+node rdfc-summary.js rdfc-header rdfc-curve rdfc-reuse
+```

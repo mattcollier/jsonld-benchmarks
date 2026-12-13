@@ -17,7 +17,7 @@ function revision(dir) {
   return git('rev-parse', 'HEAD');
 }
 
-async function benchmark(curve, optimized, reverse, experiment) {
+async function benchmark(curve, optimized, reverse, experiment, variant) {
   const ed = curve === 'Ed25519';
   const dir = ed ? '../eddsa-rdfc-2022-cryptosuite' :
     '../ecdsa-rdfc-2019-cryptosuite';
@@ -88,6 +88,7 @@ async function benchmark(curve, optimized, reverse, experiment) {
         const jobs = inputs.map(opts => () => jsigs.verify(signed, opts));
         const {subtle} = require('node:crypto').webcrypto;
         const imports = [];
+        const repeatImports = variant === 'curve' && !ed;
         for(const [i, opts] of inputs.entries()) {
           const originalImport = subtle.importKey;
           let calls = 0;
@@ -98,6 +99,11 @@ async function benchmark(curve, optimized, reverse, experiment) {
             };
             valid(await jobs[i]());
             imports.push(calls);
+            if(repeatImports) {
+              calls = 0;
+              valid(await jobs[i]());
+              imports.push(calls);
+            }
           } finally {
             delete subtle.importKey;
             assert.equal(subtle.importKey, originalImport);
@@ -105,7 +111,8 @@ async function benchmark(curve, optimized, reverse, experiment) {
           assert.equal((await jsigs.verify(changed, opts)).verified, false);
         }
         if(!ed) {
-          assert.deepEqual(imports, [1, 2]);
+          assert.deepEqual(imports, repeatImports ?
+            [rows.length ? 1 : 2, 1, 2, 2] : [1, 2]);
         }
         if(reverse) {
           jobs.reverse();
@@ -169,13 +176,15 @@ async function benchmark(curve, optimized, reverse, experiment) {
     verifierSamples: setup.samples[0], rows};
 }
 
-async function main(dir, order = 'forward', experiment) {
+async function main(dir, order = 'forward', experiment, variant) {
   assert.ok(['forward', 'reverse'].includes(order));
-  const report = {order, reuse: Boolean(experiment), node: process.version, cpu: require('node:os').cpus()[0].model,
+  const report = {order, experiment: variant, reuse: Boolean(experiment),
+    node: process.version, cpu: require('node:os').cpus()[0].model,
     processor: revision(dir), proof: revision('../data-integrity'), suites: []};
   const optimized = require(path.resolve(dir));
   for(const curve of ['P-256', 'P-384', 'Ed25519']) {
-    const suite = await benchmark(curve, optimized, order === 'reverse', experiment);
+    const suite = await benchmark(curve, optimized, order === 'reverse',
+      experiment, variant);
     report.suites.push(suite);
     console.error(curve, suite.verifierUs, ...(experiment ? ['verify'] : ['sign', 'verify']).map(mode =>
       ['candidate', 'reference'].map(k =>

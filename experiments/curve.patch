@@ -1,0 +1,38 @@
+--- a/ecdsa-rdfc-2019-cryptosuite/lib/index.js
++++ b/ecdsa-rdfc-2019-cryptosuite/lib/index.js
+@@ -8,4 +8,8 @@
+ import {requiredAlgorithm} from './requiredAlgorithm.js';
+ import {sha} from './sha.js';
++
++// Remember only the last imported public Multikey's curve per suite.
++// Signature verification still imports the resolved key on every call.
++const lastCurve = new WeakMap();
+
+ export const cryptosuite = {
+@@ -24,7 +28,23 @@
+   let keyAlgorithm;
+   if(verificationMethod) {
+-    const key = await EcdsaMultikey.from(verificationMethod);
+-    const verifier = key.verifier();
+-    keyAlgorithm = verifier.algorithm;
++    const method = {...verificationMethod};
++    const {publicKeyMultibase} = method;
++    const eligible = method.type === 'Multikey' &&
++      method['@context'] === 'https://w3id.org/security/multikey/v1' &&
++      typeof publicKeyMultibase === 'string' &&
++      !('publicKey' in method || 'secretKeyMultibase' in method) &&
++      dataIntegrityProof instanceof Object;
++    const cached = eligible && lastCurve.get(dataIntegrityProof);
++    if(cached && cached.publicKeyMultibase === publicKeyMultibase) {
++      keyAlgorithm = cached.algorithm;
++    } else {
++      const key = await EcdsaMultikey.from(method);
++      keyAlgorithm = key.verifier().algorithm;
++      if(eligible) {
++        lastCurve.set(dataIntegrityProof, {
++          publicKeyMultibase, algorithm: keyAlgorithm
++        });
++      }
++    }
+   } else if(dataIntegrityProof.signer?.algorithm) {
+     keyAlgorithm = dataIntegrityProof.signer.algorithm;

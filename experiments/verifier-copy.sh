@@ -7,5 +7,5 @@ for repo in data-integrity ecdsa-rdfc-2019-cryptosuite; do
   cp -R "../$repo/lib" "../$repo/package.json" "$dest/$repo/"
   ln -s "$(cd "../$repo" && pwd)/node_modules" "$dest/$repo/node_modules"
 done
-patch -s -d "$dest" -p1 < experiments/verifier.patch
+patch -s -d "$dest" -p1 < "experiments/${1:-verifier}.patch"
 echo "$dest"

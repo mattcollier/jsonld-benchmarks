@@ -1,0 +1,34 @@
+--- a/ecdsa-rdfc-2019-cryptosuite/lib/index.js
++++ b/ecdsa-rdfc-2019-cryptosuite/lib/index.js
+@@ -3,4 +3,5 @@
+ */
+ import * as EcdsaMultikey from '@digitalbazaar/ecdsa-multikey';
++import {decode} from 'base58-universal';
+ import {canonize} from './canonize.js';
+ import {createVerifier} from './createVerifier.js';
+@@ -24,7 +25,22 @@
+   let keyAlgorithm;
+   if(verificationMethod) {
+-    const key = await EcdsaMultikey.from(verificationMethod);
+-    const verifier = key.verifier();
+-    keyAlgorithm = verifier.algorithm;
++    const {publicKeyMultibase: encoded} = verificationMethod;
++    if(verificationMethod.type === 'Multikey' &&
++      verificationMethod['@context'] === 'https://w3id.org/security/multikey/v1' &&
++      typeof encoded === 'string' && encoded.startsWith('z') &&
++      !verificationMethod.publicKey && !verificationMethod.secretKeyMultibase) {
++      const bytes = decode(encoded.slice(1));
++      if(bytes[1] === 0x24 && (bytes[2] === 2 || bytes[2] === 3)) {
++        if(bytes[0] === 0x80 && bytes.length === 35) {
++          keyAlgorithm = 'P-256';
++        } else if(bytes[0] === 0x81 && bytes.length === 51) {
++          keyAlgorithm = 'P-384';
++        }
++      }
++    }
++    if(!keyAlgorithm) {
++      const key = await EcdsaMultikey.from(verificationMethod);
++      keyAlgorithm = key.verifier().algorithm;
++    }
+   } else if(dataIntegrityProof.signer?.algorithm) {
+     keyAlgorithm = dataIntegrityProof.signer.algorithm;
