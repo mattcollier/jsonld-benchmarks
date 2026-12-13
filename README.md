@@ -1,9 +1,35 @@
-# JSON-LD conversion and signature benchmarks
+# Shallow active-context cloning in jsonld.js
 
-Compare two jsonld.js builds on scoped contexts, credential conversion and
-Ed25519Signature2020 verification. Use Node.js 22.12+ and npm. No jsonld.js checkout is required.
+This branch measures the [two changes to `lib/context.js`](https://github.com/mattcollier/jsonld.js/compare/7a93609e475edeebef372ba17ae8e3508b4a324f...cddb625deb96ea599e10073f9c8f15907b6c6929)
+on `perf/shallow-context-clone`. The candidate ends at `cddb625` and excludes
+later optimizations.
+
+## What changed
+
+A type-scoped context can redefine a single term while inheriting hundreds.
+The reference recursively copies the inherited definitions and the chain
+of previous contexts each time it clones an active context.
+
+- **Inherited definitions.** The child gets a new `Map` containing the same
+  definition objects. Redefining a term replaces the entry in the child's
+  map. Protected-term flags are still copied separately.
+- **Previous context.** The child retains a reference to the previous
+  context. The existing revert path clones that context before returning it.
+
+The [scoped-context cases](#scoped-contexts) hold the graph at ten nodes.
+Compare the three 100-term rows to see how the benefit changes as more
+nodes activate a scope. The zero-scope rows measure the cost when ordinary
+node processing dominates. The [credential](#json-ld-to-rdf) and
+[verification](#ed25519signature2020-verification) cases show how the same
+change affects complete operations.
+
+## Reproduce this comparison
+
+Use Node.js 22.12+ and npm. Both jsonld.js revisions install side by side.
 
 ```sh
+git clone --branch perf/shallow-context-clone --single-branch https://github.com/mattcollier/jsonld-benchmarks.git
+cd jsonld-benchmarks
 npm install
 npm run benchmark
 ```
@@ -15,16 +41,16 @@ refresh the tables, SVG charts and raw measurements in this repository.
 <!-- report -->
 ## Run report
 
-2026-12-12 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
+2026-12-13 UTC · Node.js v26.15.0 · Apple M3 · darwin arm64
 
-Reference `7a93609` → candidate `51423c4`.
+Reference `7a93609` → candidate `cddb625`.
 
-Across seven credentials, conversion took **69.8% less time** and verification took **57.2% less time**.
+Across seven credentials, conversion took **65.6% less time** and verification took **53.1% less time**.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| JSON-LD to RDF | 1046.13 | 316.24 | 69.8% | 3.31× |
-| Signature verification | 3098.83 | 1325.34 | 57.2% | 2.34× |
+| JSON-LD to RDF | 1036.45 | 356.61 | 65.6% | 2.91× |
+| Signature verification | 3075.63 | 1441.24 | 53.1% | 2.13× |
 
 Each total sums the seven per-credential medians, counting each credential once. Verification includes RDF conversion. The two totals overlap and should not be added.
 
@@ -34,15 +60,15 @@ Each total sums the seven per-credential medians, counting each credential once.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 127.48 | 42.05 | 67.0% | 3.03× |
-| Alumni (VC 2.0) | 66.75 | 28.39 | 57.5% | 2.35× |
-| Status list | 96.58 | 31.92 | 67.0% | 3.03× |
-| Open Badge | 446.65 | 105.38 | 76.4% | 4.24× |
-| Citizenship | 97.40 | 31.01 | 68.2% | 3.14× |
-| Permanent resident | 102.60 | 33.62 | 67.2% | 3.05× |
-| European learning | 108.67 | 43.87 | 59.6% | 2.48× |
-| Data integrity proof | 132.16 | 37.71 | 71.5% | 3.51× |
-| DID | 7.95 | 8.03 | -1.0% | 0.99× |
+| University degree | 129.79 | 40.92 | 68.5% | 3.17× |
+| Alumni (VC 2.0) | 64.29 | 29.42 | 54.2% | 2.19× |
+| Status list | 96.08 | 36.80 | 61.7% | 2.61× |
+| Open Badge | 440.38 | 126.56 | 71.3% | 3.48× |
+| Citizenship | 101.33 | 36.89 | 63.6% | 2.75× |
+| Permanent resident | 103.06 | 45.50 | 55.9% | 2.27× |
+| European learning | 101.53 | 40.52 | 60.1% | 2.51× |
+| Data integrity proof | 124.10 | 39.14 | 68.5% | 3.17× |
+| DID | 6.68 | 6.61 | 1.1% | 1.01× |
 
 The standalone proof and DID document are controls excluded from both totals.
 
@@ -52,23 +78,23 @@ The standalone proof and DID document are controls excluded from both totals.
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| University degree | 394.11 | 191.09 | 51.5% | 2.06× |
-| Alumni (VC 2.0) | 318.91 | 164.63 | 48.4% | 1.94× |
-| Status list | 358.72 | 182.09 | 49.2% | 1.97× |
-| Open Badge | 859.00 | 248.32 | 71.1% | 3.46× |
-| Citizenship | 393.45 | 175.33 | 55.4% | 2.24× |
-| Permanent resident | 377.07 | 182.30 | 51.7% | 2.07× |
-| European learning | 397.58 | 181.58 | 54.3% | 2.19× |
+| University degree | 402.13 | 200.82 | 50.1% | 2.00× |
+| Alumni (VC 2.0) | 319.72 | 176.13 | 44.9% | 1.82× |
+| Status list | 368.93 | 178.60 | 51.6% | 2.07× |
+| Open Badge | 841.55 | 314.28 | 62.7% | 2.68× |
+| Citizenship | 389.81 | 178.86 | 54.1% | 2.18× |
+| Permanent resident | 391.54 | 188.12 | 52.0% | 2.08× |
+| European learning | 361.95 | 204.44 | 43.5% | 1.77× |
 
 ### Scoped contexts
 
 | Workload | Reference (µs) | Candidate (µs) | Less time | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| 5 terms / 0 scoped | 19.12 | 18.09 | 5.4% | 1.06× |
-| 100 terms / 0 scoped | 23.55 | 23.94 | -1.6% | 0.98× |
-| 100 terms / 1 scoped | 65.21 | 34.16 | 47.6% | 1.91× |
-| 100 terms / 10 scoped | 370.83 | 68.38 | 81.6% | 5.42× |
-| 500 terms / 10 scoped | 1690.04 | 218.50 | 87.1% | 7.73× |
+| 5 terms / 0 scoped | 17.43 | 17.84 | -2.3% | 0.98× |
+| 100 terms / 0 scoped | 23.36 | 23.60 | -1.0% | 0.99× |
+| 100 terms / 1 scoped | 67.56 | 38.54 | 43.0% | 1.75× |
+| 100 terms / 10 scoped | 369.85 | 102.17 | 72.4% | 3.62× |
+| 500 terms / 10 scoped | 1666.87 | 385.83 | 76.9% | 4.32× |
 
 Negative reductions mean the candidate took longer. Small differences can vary across runs. [Raw batch timings and environment](results/run.json)
 <!-- end report -->
@@ -80,7 +106,7 @@ Both report version `9.0.1-0`, so the URLs in `package.json` pin the commits.
 
 | Package | Revision | Result |
 | --- | --- | --- |
-| jsonld-candidate | mattcollier/jsonld.js performance branch at 51423c4 | candidateUs |
+| jsonld-candidate | mattcollier/jsonld.js at cddb625 | candidateUs |
 | jsonld-reference | digitalbazaar/jsonld.js main at 7a93609 | referenceUs |
 
 To benchmark a newer commit, replace the corresponding SHA in
